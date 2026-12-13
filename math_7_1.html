@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הכנה למבחן במתמטיקה ז'</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: friendly, clear, encouraging — a good teacher's revision booklet for a 7th grader.
+IDEA: an exam booklet on graph paper, corrected in red and green pen.
+PICTURE: a number line with hops showing a signed product; the exam itself is the working tool.
+COLOUR and TYPE: white paper, deep ink blue, red-pen accent, green for correct; Rubik headings, Assistant body.
+LAYOUT: hero with countdown and topic table, rule cards, exam questions in one column with scratch pads, quick drill.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfcff,#0f141d);--paper:light-dark(#ffffff,#161d29);--ink:light-dark(#1a2340,#e6ebf5);--mute:light-dark(#56607a,#9aa6bd);
+--blue:light-dark(#2244a8,#8fb0ff);--blueS:light-dark(#e8eefc,#1c2a47);--red:light-dark(#cf3a2e,#ff7d70);--redS:light-dark(#fdecea,#3a1d1d);
+--green:light-dark(#1d8549,#62d293);--greenS:light-dark(#e6f6ec,#173326);--line:light-dark(#dde6f3,#232f42);--grid:light-dark(#edf2fa,#1a2333)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Assistant,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+.m,.m *{direction:ltr;unicode-bidi:isolate;}
+.m{white-space:nowrap;font-weight:600}
+.hero{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border-bottom:3px solid var(--blue)}
+.hero h1{font-size:clamp(30px,5vw,48px);color:var(--blue);margin-bottom:14px}
+.sub{color:var(--mute);margin:.4em 0 1em}
+.cd{display:inline-flex;align-items:baseline;gap:.4em;background:var(--red);color:#fff;padding:.35em .9em;border-radius:999px;font-family:Rubik;font-weight:700}
+.cd b{font-size:1.5em}
+.heroGrid{margin-top:18px;max-width:760px}
+.heroFig{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px}
+.heroFig svg{width:100%;height:auto;display:block}
+table{border-collapse:collapse;width:100%;background:var(--paper)}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:15px}
+td.pg{white-space:nowrap;color:var(--blue);font-weight:700}
+nav.scroll{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;background:var(--bg);padding:8px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav a{flex:none;text-decoration:none;color:var(--blue);font-weight:700;padding:8px 14px;border-radius:999px;background:var(--blueS)}
+h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:6px}
+.lead{color:var(--mute);margin:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+:where(.topics)>summary{list-style:none;display:inline-flex;align-items:center;cursor:pointer}.topics>summary::-webkit-details-marker{display:none}
+#ruleCards{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));align-items:start}
+details.card{padding:0}details.card>summary{list-style:none;cursor:pointer;padding:12px 16px;font:700 17px Rubik,Assistant,sans-serif;color:var(--blue);background:var(--blueS);border-radius:14px;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+details.card>summary::-webkit-details-marker{display:none}details.card>summary::after{content:"+";font-size:20px}
+details.card[open]{grid-column:1/-1}details.card[open]>summary{background:var(--blue);color:var(--paper);border-radius:14px 14px 0 0}details.card[open]>summary::after{content:"−"}
+.cb{padding:12px 18px 16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font-size:19px;color:var(--blue);margin-bottom:8px}
+.card ul{margin:0;padding-inline-start:18px}.card li{margin:4px 0}
+.warn{background:var(--redS);border-radius:8px;padding:6px 10px;margin-top:8px;font-size:15.5px}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px clamp(14px,3vw,26px);margin:0 0 18px}
+.q>header{display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.qn{flex:none;width:38px;height:38px;border-radius:50%;background:var(--blue);color:var(--paper);display:grid;place-items:center;font-family:Rubik;font-weight:800}
+.q h3{font-size:20px;flex:1}
+.tag{font-size:13px;color:var(--mute);background:var(--blueS);border-radius:999px;padding:2px 10px}
+.qt{margin:0 0 10px}
+.q.ch{border:2px solid var(--red)}.q.ch .qn{background:var(--red)}
+.tag.ch{background:var(--red);color:#fff;font-weight:700}
+.star{color:var(--red);margin-inline-start:2px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.15;margin:0 2px}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fig{margin:6px 0 12px;direction:ltr}
+.fig svg{width:100%;max-width:360px;height:auto;display:block;margin-inline:auto}
+.parts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.part{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;border:1px dashed var(--line)}
+.part .lb{font-weight:700;color:var(--blue)}
+.part .pr{min-width:0}
+.ans{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.ans label{font-size:14px;color:var(--mute)}
+input[type=text]{width:7.5em;font:16px Assistant,sans-serif;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);direction:ltr;text-align:center;min-height:44px}
+input:focus,textarea:focus,button:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.mc{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.mc button,.seg button,.qn,.dq,input[type=text]{direction:ltr;unicode-bidi:isolate}
+.mc button{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);font-weight:600}
+.mc button.sel{border-color:var(--blue);background:var(--blueS);color:var(--blue)}
+.part.ok{border:2px solid var(--green);background:var(--greenS)}
+.part.no{border:2px solid var(--red);background:var(--redS)}
+.part .mark{font-weight:800;min-width:1.2em}
+.part.ok .mark{color:var(--green)}.part.no .mark{color:var(--red)}
+.self{font-size:14px;color:var(--mute)}
+button{font:600 16px Assistant,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:0;cursor:pointer}
+.qbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{background:var(--blue);color:var(--paper)}
+.btn2{background:var(--blueS);color:var(--blue)}
+.sol{margin-top:12px;border-inline-start:4px solid var(--green);background:var(--greenS);padding:10px 14px;border-radius:8px}
+.sol p{margin:.3em 0}
+details.scratch{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+details.scratch summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--blue);min-height:44px;display:flex;align-items:center}
+.pad{padding:0 12px 12px}
+.pad canvas{width:100%;height:240px;display:block;border-radius:10px;touch-action:none;cursor:crosshair;background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;border:1px solid var(--line)}
+.padbar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.padbar button{background:var(--paper);color:var(--ink);border:1.5px solid var(--line);padding:6px 12px}
+.mk{margin:6px 0 10px}
+.mkT{background:var(--paper);color:var(--blue);border:1.5px solid var(--line)}.mkT.on{border-color:var(--blue);background:var(--blueS)}
+.mkBox{margin-top:8px}
+.mtx{direction:ltr;text-align:left;font:600 20px/1.5 Rubik,Assistant,sans-serif;min-height:96px}
+.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px;direction:ltr}
+.keys button{min-height:48px;font:600 20px Rubik,Assistant,sans-serif;background:var(--paper);color:var(--ink);border:1.5px solid var(--line);padding:4px}
+.keys button.op{color:var(--blue);background:var(--blueS)}.keys button.fn{font-size:15px;color:var(--mute)}
+.keys button:active{transform:translateY(1px)}
+.padbar button.on{border-color:var(--blue);color:var(--blue)}
+textarea{width:100%;min-height:90px;font:16px/1.5 Assistant,sans-serif;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.toolbar label{display:flex;gap:6px;align-items:center;font-weight:600;color:var(--mute)}
+select{font:16px Assistant,sans-serif;min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.scoreBox{background:var(--paper);border-top:3px solid var(--blue);padding:12px max(5vw,16px);display:flex;gap:12px;align-items:center;flex-wrap:wrap;z-index:4}
+.scoreBox .big{font-family:Rubik;font-weight:800;font-size:24px;color:var(--blue)}
+#report{flex-basis:100%;color:var(--mute);font-size:15px}
+.drill{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.seg button{background:var(--blueS);color:var(--blue)}
+.seg button.on{background:var(--blue);color:var(--paper)}
+.dq{font-family:Rubik;font-size:clamp(28px,6vw,44px);font-weight:700;direction:ltr;text-align:center;margin:12px 0;color:var(--ink)}
+.drow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center}
+.dfb{text-align:center;min-height:1.6em;font-weight:700;margin-top:10px}
+.stats{display:flex;gap:18px;justify-content:center;color:var(--mute);margin-top:6px}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:24px 16px 40px}
+@media(max-width:700px){.heroGrid{grid-template-columns:minmax(0,1fr)}.part{grid-template-columns:auto minmax(0,1fr)}.ans,.mc{grid-column:1/-1;justify-content:flex-start}.part .mark{grid-row:1;grid-column:2;justify-self:end}}
+@media(prefers-reduced-motion:no-preference){.hop{stroke-dasharray:200;stroke-dashoffset:200;animation:d 1.2s ease-out forwards}.hop:nth-of-type(2){animation-delay:.5s}@keyframes d{to{stroke-dashoffset:0}}}
+@media(prefers-reduced-motion:reduce){.hop{stroke-dasharray:none}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap">
+  <h1>מתכוננים למבחן במתמטיקה – כיתה ז' מדעית</h1>
+  <span class="cd" id="cd">מתכוננים!</span><br><br>
+  <details class="topics"><summary class="btn">חומר למבחן</summary>
+  <div class="heroGrid" id="topics">
+   <table>
+    <thead><tr><th>נושא</th><th>עמודים בספר</th></tr></thead>
+    <tbody>
+     <tr><td>מערכת צירים, כולל שטח מלבן, משולש וריבוע</td><td class="pg">102–114</td></tr>
+     <tr><td>מספרים מכוונים: כפל, חילוק, סדר פעולות וחזקות</td><td class="pg">119–171</td></tr>
+     <tr><td>השורש הריבועי</td><td class="pg">175–182</td></tr>
+     <tr><td>משולש שווה צלעות ושווה שוקיים</td><td class="pg">254–261</td></tr>
+     <tr><td>סכום זוויות במשולש ובמרובע, חוצה זווית, מרובע קמור וקעור</td><td class="pg">262–276</td></tr>
+    </tbody>
+   </table>
+  </div></details>
+ </div>
+</header>
+
+<nav class="scroll">
+ <a href="#rules" data-go="rules">תזכורת חומר</a><a href="#exam" data-go="exam">מבחן דוגמה</a><a href="#drill" data-go="drill">תרגול מהיר</a>
+</nav>
+
+<section class="band" id="rules"><div class="wrap">
+ <h2>תזכורת חומר</h2>
+ <div class="cards" id="ruleCards">
+  <details class="card"><summary>כפל וחילוק מספרים מכוונים</summary><div class="cb"><ul>
+   <li>שני מספרים <b>שווי סימן</b> ← תוצאה <b>חיובית</b>: <span class="m">(−4)·(−5)=20</span></li>
+   <li>שני מספרים <b>מנוגדי סימן</b> ← תוצאה <b>שלילית</b>: <span class="m">(−18):3=−6</span></li>
+   <li>במכפלה ארוכה סופרים את הגורמים השליליים: זוגי ← חיובי, אי־זוגי ← שלילי.</li>
+   <li>אם אחד הגורמים 0 – המכפלה 0. <span class="m">0:(−5)=0</span></li>
+   <li>חילוק ב־0 <b>אסור</b> – התרגיל חסר משמעות.</li>
+   <li>חילוק = כפל בהופכי: <span class="m">20:(−4)=20·(−¼)</span></li></ul></div></details>
+  <details class="card"><summary>סדר פעולות חשבון</summary><div class="cb"><ul>
+   <li>1. סוגריים</li><li>2. חזקות</li><li>3. כפל וחילוק – משמאל לימין</li><li>4. חיבור וחיסור – משמאל לימין</li>
+   <li><span class="m">−8−6:(−2)=−8+3=−5</span></li></ul>
+   <div class="warn">טעות נפוצה: <span class="m">12:(−3)·2</span> הוא <span class="m">(−4)·2=−8</span>, לא <span class="m">12:(−6)</span>.</div></div></details>
+  <details class="card"><summary>חזקות במספרים מכוונים</summary><div class="cb"><ul>
+   <li><span class="m">(−3)²=(−3)·(−3)=9</span></li>
+   <li><span class="m">−3²=−(3·3)=−9</span> – החזקה רק על ה־3!</li>
+   <li>בסיס שלילי ומעריך זוגי ← חיובי; מעריך אי־זוגי ← שלילי.</li>
+   <li><span class="m">(−1)</span> בחזקה זוגית = <span class="m">1</span>, בחזקה אי־זוגית = <span class="m">−1</span></li>
+   <li><span class="m">(2·5)²=100</span> אבל <span class="m">2·5²=50</span></li></ul></div></details>
+  <details class="card"><summary>שורש ריבועי</summary><div class="cb"><ul>
+   <li><span class="m">√a</span> הוא המספר <b>החיובי</b> שבריבוע נותן a: <span class="m">√49=7</span></li>
+   <li>צלע ריבוע = שורש השטח. שטח 144 ← צלע 12, היקף 48.</li>
+   <li>אומדן: <span class="m">16&lt;22&lt;25</span> ולכן <span class="m">4&lt;√22&lt;5</span></li>
+   <li>לא תמיד <span class="m">x²&gt;x</span>: <span class="m">0.5²=0.25</span></li></ul>
+   <div class="warn"><span class="m">√(36+64)=10</span> אבל <span class="m">√36+√64=14</span> – אי אפשר "לפרק" שורש של סכום.</div></div></details>
+  <details class="card"><summary>מערכת צירים</summary><div class="cb"><ul>
+   <li>נקודה <span class="m">(x , y)</span> – קודם x (ימינה/שמאלה), אחר כך y (למעלה/למטה).</li>
+   <li>רביע I <span class="m">(+,+)</span> · רביע II <span class="m">(−,+)</span> · רביע III <span class="m">(−,−)</span> · רביע IV <span class="m">(+,−)</span></li>
+   <li>נקודה על ציר לא שייכת לאף רביע.</li>
+   <li>אורך קטע מקביל לציר = הגדול פחות הקטן: <span class="m">3−(−2)=5</span></li>
+   <li>מלבן: <b>אורך·רוחב</b> · ריבוע: <b>צלע²</b> · משולש: <b>בסיס·גובה:2</b></li></ul></div></details>
+  <details class="card"><summary>משולשים וזוויות</summary><div class="cb"><ul>
+   <li>סכום זוויות במשולש <b>180°</b>, במרובע <b>360°</b>.</li>
+   <li>שווה צלעות: כל זווית <b>60°</b>.</li>
+   <li>שווה שוקיים: זוויות הבסיס שוות. ראש = <span class="m">180−2·בסיס</span>.</li>
+   <li>חוצה זווית מחלק אותה לשתי זוויות שוות.</li>
+   <li>מרובע <b>קמור</b>: כל הזוויות קטנות מ־180°. <b>קעור</b>: זווית אחת גדולה מ־180° (אלכסון אחד מחוץ למרובע).</li></ul></div></details>
+  <details class="card"><summary>טרנספורמציות (דף עבודה)</summary><div class="cb"><ul>
+   <li><b>הזזה</b>: מוסיפים לכל ה־x אותו מספר ולכל ה־y אותו מספר.</li>
+   <li>שיקוף בציר x: <span class="m">(x,y)→(x,−y)</span></li>
+   <li>שיקוף בציר y: <span class="m">(x,y)→(−x,y)</span></li>
+   <li>חצי סיבוב סביב ראשית הצירים: <span class="m">(x,y)→(−x,−y)</span></li>
+   <li>בכל אלה הצורה החדשה <b>חופפת</b> למקורית.</li></ul></div></details>
+ </div>
+</div></section>
+
+<section class="band" id="exam" style="background:var(--blueS)"><div class="wrap">
+ <h2>מבחן דוגמה</h2>
+ <div class="toolbar">
+  <button class="btn" id="newExam">מבחן חדש</button>
+  <label>מספר שאלות <select id="nSel"><option value="8">8</option><option value="12" selected>12</option><option value="20">20</option><option value="all">כל המאגר</option></select></label>
+  <label>נושא <select id="tSel"><option value="">כל הנושאים</option></select></label>
+ </div>
+ <noscript><p class="warn" style="font-size:17px">המבחן לדוגמה והתרגול המהיר פועלים רק בדפדפן. פתחו את הקישור לעמוד בכרום או בספארי.</p></noscript>
+ <div id="qs"></div>
+</div></section>
+
+<div class="scoreBox">
+ <button class="btn" id="checkAll">בדיקת כל המבחן</button>
+ <span class="big" id="score">–</span>
+ <button class="btn2" id="reset">התחלה מחדש</button>
+ <div id="report"></div>
+</div>
+
+<section class="band" id="drill"><div class="wrap">
+ <h2>תרגול מהיר</h2>
+ <div class="drill">
+  <div class="seg" id="seg">
+   <button data-t="mul" class="on">כפל וחילוק</button><button data-t="ops">סדר פעולות</button><button data-t="pow">חזקות</button><button data-t="sqrt">שורשים</button><button data-t="quad">רביעים</button>
+  </div>
+  <div class="dq" id="dq"></div>
+  <div class="drow"><input type="text" id="din" inputmode="text" aria-label="תשובה" autocomplete="off"><button class="btn" id="dcheck">בדיקה</button><button class="btn2" id="dnext">תרגיל חדש</button></div>
+  <div class="dfb" id="dfb"></div>
+  <div class="stats"><span>נכונות: <b id="dok">0</b></span><span>ניסיונות: <b id="dall">0</b></span><span>רצף: <b id="dstreak">0</b></span></div>
+  <p class="note" id="dnote"></p>
+ </div>
+</div></section>
+
+<footer></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const M=s=>`<span class="m">${s}</span>`;
+const N=n=>String(n).replace('-','−');
+
+/* nav: scroll in-page, works inside shared/embedded views */
+document.querySelector('nav.scroll').addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(!a)return;e.preventDefault();
+ const t=document.getElementById(a.dataset.go);if(!t)return;const y=t.getBoundingClientRect().top+window.scrollY-60;
+ try{window.scrollTo({top:y,behavior:'smooth'})}catch(_){window.scrollTo(0,y)}});
+
+/* countdown */
+{const ex=new Date(2026,11,2),now=new Date();now.setHours(0,0,0,0);const d=Math.round((ex-now)/864e5);
+ $('#cd').innerHTML=d>1?`עוד <b>${d}</b> ימים למבחן`:d===1?'המבחן <b>מחר</b> – בהצלחה!':d===0?'המבחן <b>היום</b> – בהצלחה!':'המבחן כבר עבר – אפשר להמשיך לתרגל'}
+
+/* coordinate grid svg */
+function grid(o){const{x0=-5,x1=5,y0=-5,y1=5,u=26,pts=[],poly=[]}=o;const W=(x1-x0)*u+40,H=(y1-y0)*u+40,X=x=>20+(x-x0)*u,Y=y=>20+(y1-y)*u;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" font-family="Assistant" font-size="11" fill="currentColor">`;
+ for(let i=x0;i<=x1;i++)s+=`<line x1="${X(i)}" y1="${Y(y0)}" x2="${X(i)}" y2="${Y(y1)}" stroke="var(--line)"/>`;
+ for(let j=y0;j<=y1;j++)s+=`<line x1="${X(x0)}" y1="${Y(j)}" x2="${X(x1)}" y2="${Y(j)}" stroke="var(--line)"/>`;
+ s+=`<line x1="${X(x0)}" y1="${Y(0)}" x2="${X(x1)+8}" y2="${Y(0)}" stroke="currentColor" stroke-width="1.5"/><line x1="${X(0)}" y1="${Y(y0)}" x2="${X(0)}" y2="${Y(y1)-8}" stroke="currentColor" stroke-width="1.5"/>`;
+ s+=`<text x="${X(x1)+10}" y="${Y(0)+4}" font-size="13">x</text><text x="${X(0)-4}" y="${Y(y1)-10}" font-size="13">y</text>`;
+ for(let i=x0;i<=x1;i++)if(i)s+=`<text x="${X(i)}" y="${Y(0)+13}" text-anchor="middle" fill="var(--mute)">${N(i)}</text>`;
+ for(let j=y0;j<=y1;j++)if(j)s+=`<text x="${X(0)-4}" y="${Y(j)+4}" text-anchor="end" fill="var(--mute)">${N(j)}</text>`;
+ for(const p of poly)s+=`<polygon points="${p.map(([x,y])=>X(x)+','+Y(y)).join(' ')}" fill="var(--blueS)" fill-opacity=".7" stroke="var(--blue)" stroke-width="2"/>`;
+ for(const p of pts)s+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4.5" fill="var(--red)"/><text x="${X(p.x)+(p.dx||7)}" y="${Y(p.y)+(p.dy||-6)}" font-size="14" font-weight="700" fill="var(--ink)">${p.l}</text>`;
+ return s+'</svg>'}
+
+const triBis=`<svg viewBox="0 0 340 210" font-family="Assistant" font-size="15" fill="currentColor">
+ <polygon points="30,180 310,180 120,30" fill="var(--blueS)" stroke="var(--blue)" stroke-width="2"/>
+ <line x1="120" y1="30" x2="190" y2="180" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 4"/>
+ <text x="14" y="198" font-weight="700">A</text><text x="314" y="198" font-weight="700">B</text><text x="113" y="22" font-weight="700">C</text><text x="186" y="200" font-weight="700">D</text>
+ <text x="52" y="172">70°</text><text x="268" y="172">50°</text></svg>`;
+const isos=`<svg viewBox="0 0 300 200" font-family="Assistant" font-size="15" fill="currentColor">
+ <polygon points="40,180 260,180 150,25" fill="var(--blueS)" stroke="var(--blue)" stroke-width="2"/>
+ <line x1="88" y1="98" x2="102" y2="108" stroke="var(--red)" stroke-width="2.5"/><line x1="198" y1="108" x2="212" y2="98" stroke="var(--red)" stroke-width="2.5"/>
+ <text x="138" y="62">40°</text><text x="60" y="172">?</text><text x="230" y="172">?</text></svg>`;
+const dart=`<svg viewBox="0 0 300 210" font-family="Assistant" font-size="15" fill="currentColor">
+ <polygon points="30,185 150,130 270,185 150,25" fill="var(--blueS)" stroke="var(--blue)" stroke-width="2"/>
+ <text x="16" y="200" font-weight="700">A</text><text x="144" y="155" font-weight="700">D</text><text x="274" y="200" font-weight="700">B</text><text x="144" y="18" font-weight="700">C</text>
+ <text x="58" y="176">35°</text><text x="222" y="176">40°</text><text x="140" y="58">45°</text><text x="140" y="118" fill="var(--red)" font-weight="700">?</text></svg>`;
+
+/* questions: part kinds: n (number), p (pair with labels), c (choice), s (self-check) */
+const Q=[
+{t:'כפל וחילוק',tag:'מספרים מכוונים',x:'חשבו:',p:[
+ {k:'n',q:M('(−6)·(+4)'),a:-24},{k:'n',q:M('(−48):(−6)'),a:8},{k:'n',q:M('(−3)·(−2)·(−5)'),a:-30},{k:'n',q:M('36:(−4)·(−2)'),a:18}],
+ s:`<p>א. מנוגדי סימן ← שלילי: ${M('−24')}</p><p>ב. שווי סימן ← חיובי: ${M('8')}</p><p>ג. שלושה שליליים (אי־זוגי) ← שלילי: ${M('6·5=30 → −30')}</p><p>ד. משמאל לימין: ${M('36:(−4)=−9')}, ואז ${M('(−9)·(−2)=18')}</p>`},
+{t:'סדר פעולות חשבון',tag:'מספרים מכוונים',x:'חשבו והקפידו על סדר פעולות החשבון:',p:[
+ {k:'n',q:M('−20 + 4·(−3)'),a:-32},{k:'n',q:M('18 − 24:(−6)'),a:22},{k:'n',q:M('(−7+3)·(−5) − 10'),a:10},{k:'n',q:M('12 + 3·(5 − 2·4) − 20:(−5)'),a:7}],
+ s:`<p>א. ${M('−20 + (−12) = −32')}</p><p>ב. ${M('18 − (−4) = 18 + 4 = 22')}</p><p>ג. ${M('(−4)·(−5) − 10 = 20 − 10 = 10')}</p><p>ד. בסוגריים: ${M('5−8=−3')}. אחר כך ${M('3·(−3)=−9')} ו־${M('20:(−5)=−4')}. ולבסוף ${M('12 − 9 + 4 = 7')}</p>`},
+{t:'חזקות במספרים מכוונים',tag:'חזקות',x:'חשבו:',p:[
+ {k:'n',q:M('(−3)²'),a:9},{k:'n',q:M('−3²'),a:-9},{k:'n',q:M('(−2)³'),a:-8},{k:'n',q:M('(−1)¹⁵'),a:-1},{k:'n',q:M('2·(−3)² − (−2)³'),a:26},{k:'n',q:M('(−2)⁴ − 4²'),a:0}],
+ s:`<p>א. ${M('(−3)·(−3)=9')} · ב. החזקה רק על 3: ${M('−9')} · ג. ${M('(−2)(−2)(−2)=−8')}</p><p>ד. מעריך אי־זוגי ← ${M('−1')}</p><p>ה. קודם חזקות: ${M('2·9 − (−8) = 18 + 8 = 26')}</p><p>ו. ${M('16 − 16 = 0')}</p>`},
+{t:'סימן המכפלה – בלי לחשב',tag:'מספרים מכוונים',x:'קבעו אם תוצאת המכפלה חיובית, שלילית או אפס:',p:[
+ {k:'c',q:M('(−2.7)·(+5.1)·(−3)·(−0.4)·(+8)'),o:['חיובית','שלילית','אפס'],a:1},
+ {k:'c',q:M('(−1)·(−2)·(−3)·…·(−10)'),o:['חיובית','שלילית','אפס'],a:0},
+ {k:'c',q:M('(−5)·(−7)·0·(−9)'),o:['חיובית','שלילית','אפס'],a:2}],
+ s:`<p>א. שלושה גורמים שליליים – מספר אי־זוגי ← שלילית.</p><p>ב. עשרה גורמים שליליים – זוגי ← חיובית.</p><p>ג. יש גורם 0 ← המכפלה 0.</p>`},
+{t:'מצאו את הטעות',tag:'סדר פעולות',x:`רון פתר את התרגיל ${M('20 − 12:(−3)·2')} כך: ${M('20 − 12:(−6) = 20 + 2 = 22')}`,p:[
+ {k:'n',q:'מהי התוצאה הנכונה?',a:28},{k:'s',q:'מה הייתה הטעות של רון? כתבו במקום לחישובים.'}],
+ s:`<p>כפל וחילוק מבצעים <b>משמאל לימין</b>. רון כפל קודם ${M('(−3)·2')} – וזו הטעות.</p><p>נכון: ${M('12:(−3)=−4')}, ${M('(−4)·2=−8')}, ולכן ${M('20 − (−8) = 28')}</p>`},
+{t:'המספר החסר',tag:'מספרים מכוונים',x:'מצאו את המספר שבמשבצת:',p:[
+ {k:'n',q:M('☐·(−6) = 42'),a:-7},{k:'n',q:M('(−72):☐ = 9'),a:-8},{k:'n',q:M('☐:(−4) = −5'),a:20},{k:'n',q:M('(−3)·☐·2 = 0'),a:0}],
+ s:`<p>א. ${M('(−7)·(−6)=42')} · ב. ${M('(−72):(−8)=9')} · ג. ${M('20:(−4)=−5')} · ד. רק 0 נותן מכפלה 0.</p>`},
+{t:'צוללת',tag:'בעיה מילולית',x:`צוללת נמצאת בעומק ${M('(−120)')} מטר ביחס לפני הים. בכל דקה היא עולה 15 מטרים.`,p:[
+ {k:'n',q:'באיזה גובה תהיה הצוללת אחרי 4 דקות?',a:-60},{k:'n',q:'תוך כמה דקות תגיע לפני הים?',a:8},{k:'n',q:'אילו הייתה <b>יורדת</b> 15 מ׳ בכל דקה מאותה נקודה – באיזה גובה הייתה אחרי 3 דקות?',a:-165}],
+ s:`<p>א. ${M('−120 + 4·15 = −120 + 60 = −60')}</p><p>ב. ${M('120 : 15 = 8')} דקות.</p><p>ג. ${M('−120 + 3·(−15) = −120 − 45 = −165')}</p>`},
+{t:'השורש הריבועי',tag:'שורשים',x:'חשבו:',p:[
+ {k:'n',q:M('√81'),a:9},{k:'n',q:M('√0.25'),a:0.5},{k:'n',q:M('√(9/16)'),a:0.75},{k:'n',q:M('√(36+64)'),a:10},{k:'n',q:M('√36 + √64'),a:14},
+ {k:'p',q:`בין אילו שני מספרים שלמים עוקבים נמצא ${M('√50')}?`,l:['מ־','עד'],a:[7,8]}],
+ s:`<p>א. ${M('9·9=81')} · ב. ${M('0.5·0.5=0.25')} · ג. ${M('3/4')} כי ${M('(3/4)²=9/16')}</p><p>ד. ${M('√100=10')} ואילו ה. ${M('6+8=14')} – התוצאות שונות!</p><p>ו. ${M('49 < 50 < 64')} ולכן ${M('7 < √50 < 8')}</p>`},
+{t:'ריבוע ושורש',tag:'שורשים',x:'שטחו של ריבוע הוא 196 סמ"ר.',p:[
+ {k:'n',q:'מה אורך הצלע (ס"מ)?',a:14},{k:'n',q:'מה היקף הריבוע (ס"מ)?',a:56},
+ {k:'c',q:`יעל טוענת: "לכל מספר חיובי x מתקיים ${M('x² > x')}". האם היא צודקת?`,o:['כן, תמיד','לא'],a:1}],
+ s:`<p>א. ${M('√196 = 14')} · ב. ${M('4·14 = 56')}</p><p>ג. לא. דוגמה נגדית: ${M('0.5² = 0.25 < 0.5')}. גם ${M('1² = 1')} – לא גדול.</p>`},
+{t:'מלבן במערכת צירים',tag:'מערכת צירים',x:`הנקודות ${M('A(−3,2)')}, ${M('B(4,2)')}, ${M('C(4,−3)')} הן שלושה קודקודים של המלבן ABCD.`,
+ f:grid({pts:[{x:-3,y:2,l:'A',dx:-14},{x:4,y:2,l:'B'},{x:4,y:-3,l:'C',dy:14}]}),p:[
+ {k:'p',q:'מהם שיעורי הקודקוד D?',l:['x','y'],a:[-3,-3]},{k:'n',q:'מה היקף המלבן?',a:24},{k:'n',q:'מה שטח המלבן?',a:35},
+ {k:'c',q:'באיזה רביע נמצאת הנקודה C?',o:['ראשון','שני','שלישי','רביעי'],a:3},
+ {k:'c',q:`הנקודה ${M('(−1,−4)')} נמצאת:`,o:['בתוך המלבן','על צלע','מחוץ למלבן'],a:2}],
+ s:`<p>א. D מתחת ל־A ומשמאל ל־C: ${M('D(−3,−3)')}</p><p>ב. ${M('AB = 4−(−3) = 7')}, ${M('BC = 2−(−3) = 5')}, היקף ${M('2·(7+5) = 24')}</p><p>ג. ${M('7·5 = 35')}</p><p>ד. ${M('x>0, y<0')} ← רביע רביעי.</p><p>ה. ${M('y=−4')} נמוך מ־${M('−3')} ← מחוץ למלבן.</p>`},
+{t:'שטח משולש',tag:'מערכת צירים',x:`נתון משולש שקודקודיו ${M('P(−2,−1)')}, ${M('Q(4,−1)')}, ${M('R(1,5)')}.`,
+ f:grid({x0:-3,x1:5,y0:-2,y1:6,pts:[{x:-2,y:-1,l:'P',dx:-14,dy:14},{x:4,y:-1,l:'Q',dy:14},{x:1,y:5,l:'R'}],poly:[[[-2,-1],[4,-1],[1,5]]]}),p:[
+ {k:'n',q:'מה אורך הבסיס PQ?',a:6},{k:'n',q:'מה הגובה מ־R לבסיס?',a:6},{k:'n',q:'מה שטח המשולש?',a:18}],
+ s:`<p>א. PQ מקביל לציר x: ${M('4 − (−2) = 6')}</p><p>ב. הגובה: ${M('5 − (−1) = 6')}</p><p>ג. ${M('6·6:2 = 18')}</p>`},
+{t:'משולשים מיוחדים',tag:'גאומטריה',x:'בשרטוט משולש שווה שוקיים שזווית הראש שלו 40°.',f:isos,p:[
+ {k:'n',q:'מה גודל זווית בסיס (במעלות)?',a:70},{k:'n',q:'במשולש שווה שוקיים אחר זווית הבסיס 35°. מה זווית הראש?',a:110},
+ {k:'n',q:'היקפו של משולש שווה צלעות הוא 27 ס"מ. מה אורך צלע?',a:9},{k:'n',q:'מה גודל כל זווית במשולש שווה צלעות?',a:60}],
+ s:`<p>א. ${M('(180 − 40) : 2 = 70')}</p><p>ב. ${M('180 − 2·35 = 110')}</p><p>ג. ${M('27 : 3 = 9')} · ד. ${M('180 : 3 = 60')}</p>`},
+{t:'חוצה זווית במשולש',tag:'גאומטריה',x:`במשולש ABC: ${M('∠A = 70°')}, ${M('∠B = 50°')}. הקטע CD חוצה את זווית C. (השרטוט אינו מדויק.)`,f:triBis,p:[
+ {k:'n',q:M('∠ACB = ?'),a:60},{k:'n',q:M('∠ACD = ?'),a:30},{k:'n',q:M('∠ADC = ?'),a:80},{k:'n',q:M('∠BDC = ?'),a:100}],
+ s:`<p>א. ${M('180 − 70 − 50 = 60')} · ב. חוצה זווית: ${M('60 : 2 = 30')}</p><p>ג. במשולש ADC: ${M('180 − 70 − 30 = 80')}</p><p>ד. זוויות צמודות: ${M('180 − 80 = 100')} (או במשולש BDC: ${M('180 − 50 − 30')})</p>`},
+{t:'סכום זוויות במרובע',tag:'גאומטריה',x:'',f:dart,p:[
+ {k:'n',q:'במרובע קמור שלוש זוויות הן 85°, 110° ו־95°. מה הזווית הרביעית?',a:70},
+ {k:'n',q:'במרובע ABCD שבשרטוט – מה גודל הזווית הפנימית D?',a:240},
+ {k:'c',q:'המרובע ABCD שבשרטוט הוא:',o:['קמור','קעור'],a:1},
+ {k:'c',q:'האם ייתכן משולש שזוויותיו 90°, 60° ו־40°?',o:['כן','לא'],a:1}],
+ s:`<p>א. ${M('360 − (85+110+95) = 360 − 290 = 70')}</p><p>ב. ${M('360 − (35+40+45) = 240')}</p><p>ג. זווית D גדולה מ־180° ← מרובע קעור.</p><p>ד. ${M('90+60+40 = 190 ≠ 180')} ← לא ייתכן.</p>`},
+{t:'הזזה, שיקוף וסיבוב',tag:'טרנספורמציות',x:`נתון מלבן ${M('A(1,1)')}, ${M('B(4,1)')}, ${M('C(4,3)')}, ${M('D(1,3)')}. מזיזים אותו כך ש־A עובר לנקודה ${M('(−3,−5)')}.`,
+ f:grid({x0:-5,x1:5,y0:-6,y1:4,pts:[{x:1,y:1,l:'A',dx:-14,dy:14},{x:4,y:1,l:'B',dy:14},{x:4,y:3,l:'C'},{x:1,y:3,l:'D',dx:-14}],poly:[[[1,1],[4,1],[4,3],[1,3]]]}),p:[
+ {k:'p',q:'לאן עובר B?',l:['x','y'],a:[0,-5]},{k:'p',q:'לאן עובר C?',l:['x','y'],a:[0,-3]},
+ {k:'p',q:'מה תמונת C בשיקוף בציר x?',l:['x','y'],a:[4,-3]},{k:'p',q:'מה תמונת B בחצי סיבוב סביב ראשית הצירים?',l:['x','y'],a:[-4,-1]},
+ {k:'n',q:'מה שטח המלבן אחרי ההזזה?',a:6}],
+ s:`<p>ההזזה: A מ־${M('(1,1)')} ל־${M('(−3,−5)')} – כלומר 4 שמאלה ו־6 למטה.</p><p>א. ${M('B(4−4 , 1−6) = (0,−5)')} · ב. ${M('C(0,−3)')}</p><p>ג. שיקוף בציר x מחליף סימן ל־y: ${M('(4,−3)')} · ד. חצי סיבוב מחליף את שני הסימנים: ${M('(−4,−1)')}</p><p>ה. הזזה לא משנה גודל: ${M('3·2 = 6')}</p>`}
+];
+
+/* added question types */
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const numLine=`<svg viewBox="0 0 320 70" font-family="Assistant" font-size="15" fill="currentColor">
+ <line x1="20" y1="30" x2="300" y2="30" stroke="var(--blue)" stroke-width="2"/><polygon points="300,25 310,30 300,35" fill="var(--blue)"/>
+ ${[[70,'a'],[120,'b'],[180,'0'],[255,'c']].map(([x,l])=>`<line x1="${x}" y1="23" x2="${x}" y2="37" stroke="var(--blue)" stroke-width="2"/><text x="${x}" y="58" text-anchor="middle" font-weight="700">${l}</text>`).join('')}</svg>`;
+const gold=`<svg viewBox="0 0 320 210" font-family="Assistant" font-size="15" fill="currentColor">
+ <polygon points="160,22 40,190 280,190" fill="var(--blueS)" stroke="var(--blue)" stroke-width="2"/>
+ <line x1="40" y1="190" x2="226" y2="115" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 4"/>
+ <line x1="93" y1="100" x2="106" y2="110" stroke="var(--red)" stroke-width="2.5"/><line x1="214" y1="110" x2="227" y2="100" stroke="var(--red)" stroke-width="2.5"/>
+ <text x="154" y="15" font-weight="700">A</text><text x="24" y="206" font-weight="700">B</text><text x="284" y="206" font-weight="700">C</text><text x="232" y="112" font-weight="700">D</text>
+ <text x="150" y="60">36°</text></svg>`;
+const add=(after,q)=>{const i=Q.findIndex(x=>x.t===after);Q.splice(i+1,0,q)};
+add('סדר פעולות חשבון',{t:'סדר פעולות – תרגילים ארוכים',tag:'סדר פעולות',ch:1,x:'חשבו בזהירות, שלב אחרי שלב:',p:[
+ {k:'n',q:M('6·(6 − 48:8) + 72:(4 + 32:4)'),a:6},{k:'n',q:M('12:(48:8 − 2) − (4 + 32:4)·6:72'),a:2},
+ {k:'n',q:M('(−8 − 6:3)·(18 − 10:5)'),a:-160},{k:'n',q:M('(14 − 14:2)·(−3 + 12:6)'),a:-7},{k:'n',q:M('21:(−7+4) − 7·(−4) + 15'),a:36}],
+ s:`<p>א. ${M('6·(6−6) + 72:(4+8) = 0 + 72:12 = 6')}</p><p>ב. ${M('12:(6−2) − 12·6:72 = 3 − 72:72 = 3 − 1 = 2')}</p><p>ג. ${M('(−8−2)·(18−2) = (−10)·16 = −160')}</p><p>ד. ${M('(14−7)·(−3+2) = 7·(−1) = −7')}</p><p>ה. ${M('21:(−3) + 28 + 15 = −7 + 28 + 15 = 36')}</p>`});
+add('חזקות במספרים מכוונים',{t:'חזקות – השוואה וחישוב',tag:'חזקות',x:'השלימו את הסימן המתאים או חשבו:',p:[
+ {k:'c',q:M('(2·5)² ☐ 2·5²'),o:['>','<','='],a:0},{k:'c',q:M('(2+5)² ☐ 2² + 5²'),o:['>','<','='],a:0},
+ {k:'n',q:M('3.4 · 10²'),a:340},{k:'n',q:M('11² + 9²'),a:202},{k:'n',q:M('(−2)³·(−1)⁴ − (−3)²'),a:-17},
+ {k:'f',ch:1,q:'מצאו שני מספרים <b>שונים</b> שהריבוע של כל אחד מהם הוא 49.',l:['ראשון','שני'],fn:([a,b])=>a*a===49&&b*b===49&&a!==b}],
+ s:`<p>א. ${M('10² = 100')} לעומת ${M('2·25 = 50')} ← ${M('>')}</p><p>ב. ${M('7² = 49')} לעומת ${M('4 + 25 = 29')} ← ${M('>')}</p><p>ג. ${M('3.4·100 = 340')} · ד. ${M('121 + 81 = 202')}</p><p>ה. ${M('(−8)·1 − 9 = −17')}</p><p>ו. ${M('7')} ו־${M('−7')}, כי ${M('(−7)² = 49')}</p>`});
+add('חזקות – השוואה וחישוב',{t:'שברים ומספרים מכוונים',tag:'מספרים מכוונים',x:'חשבו (אפשר לכתוב תשובה כשבר, למשל 3/2):',p:[
+ {k:'n',q:M(`(−${fr(1,2)}) : (−${fr(1,12)})`),a:6},{k:'n',q:M(`(−${fr(1,6)}) : (−${fr(1,9)})`),a:1.5},{k:'n',q:M(`(−${fr(3,4)}) : ${fr(3,8)}`),a:-2},
+ {k:'n',q:M(fr('−'+fr(5,6),'−'+fr(10,3))),a:0.25},{k:'n',q:M(fr('−'+fr(2,5),'−'+fr(1,10))),a:4},{k:'n',q:M(fr(14,'−'+fr(7,8))),a:-16}],
+ s:`<p>מחלקים בשבר = כופלים בהופכי. שווי סימן ← חיובי, מנוגדי סימן ← שלילי.</p><p>א. ${M('½ · 12 = 6')} · ב. ${M('(1/6)·9 = 9/6 = 3/2')}</p><p>ג. ${M('−(3/4)·(8/3) = −2')}</p><p>ד. ${M('(5/6)·(3/10) = 15/60 = 1/4')} · ה. ${M('(2/5)·10 = 4')}</p><p>ו. ${M('14·(−8/7) = −16')}</p>`});
+add('שברים ומספרים מכוונים',{t:'האם יש פתרון?',tag:'מספרים מכוונים',x:'פתרו את התרגילים. אם לתרגיל <b>אין פתרון</b> – כתבו "אין פתרון".',p:[
+ {k:'n',q:M('−40:20·4·0·(−3)'),a:0},{k:'n',q:M('7·(−2):(5 − 5)'),a:'none'},{k:'n',q:M('(−6 + 6):(−9)'),a:0},{k:'n',q:M('(−12):(3 − 3)·5'),a:'none'}],
+ s:`<p>א. יש גורם 0 בכפל ← ${M('0')}</p><p>ב. ${M('5−5 = 0')} ← חילוק ב־0 ← <b>אין פתרון</b></p><p>ג. ${M('0:(−9) = 0')} – מותר לחלק את 0!</p><p>ד. שוב חילוק ב־0 ← <b>אין פתרון</b></p>`});
+add('סימן המכפלה – בלי לחשב',{t:'ציר מספרים ואותיות',tag:'מספרים מכוונים',x:'על ציר המספרים מסומנים המספרים a, b ו־c. קבעו לגבי כל ביטוי:',f:numLine,p:[
+ {k:'c',q:M('a·b'),o:['חיובי','שלילי'],a:0},{k:'c',q:M('a·c'),o:['חיובי','שלילי'],a:1},{k:'c',q:M('a·b·c'),o:['חיובי','שלילי'],a:0},
+ {k:'c',q:M('c : b'),o:['חיובי','שלילי'],a:1},{k:'c',q:M('b − a'),o:['חיובי','שלילי'],a:0},
+ {k:'c',ch:1,q:`הטענה: "${M('a·b')} קטן מ־${M('c')}"`,o:['נכונה בהכרח','שגויה בהכרח','לא ניתן לקבוע'],a:2}],
+ s:`<p>a ו־b שליליים, c חיובי.</p><p>א. שלילי·שלילי ← חיובי · ב. שלילי·חיובי ← שלילי · ג. חיובי·חיובי ← חיובי</p><p>ד. חיובי:שלילי ← שלילי · ה. b מימין ל־a ולכן b גדול מ־a, וההפרש חיובי.</p><p>ו. ${M('a·b')} חיובי וגם c חיובי – אבל אנחנו לא יודעים את הגדלים. למשל ${M('a=−3, b=−2')} נותן 6 – תלוי מה c. לכן <b>לא ניתן לקבוע</b>.</p>`});
+add('המספר החסר',{t:'הציעו משלכם',tag:'מספרים מכוונים',x:'יש הרבה תשובות נכונות – הבדיקה בודקת שהתשובה שלכם מתאימה.',p:[
+ {k:'f',q:'שני מספרים שלמים שמכפלתם −20.',l:['ראשון','שני'],fn:([a,b])=>a*b===-20},
+ {k:'f',q:'שני מספרים <b>שליליים</b> שאם נחלק את הראשון בשני נקבל 4.',l:['ראשון','שני'],fn:([a,b])=>a<0&&b<0&&Math.abs(a/b-4)<1e-9},
+ {k:'f',q:'שני מספרים שסכומם שלילי ומכפלתם חיובית.',l:['ראשון','שני'],fn:([a,b])=>a+b<0&&a*b>0},
+ {k:'f',ch:1,q:'שלושה מספרים, <b>לפחות שניים</b> מהם שליליים, שמכפלתם −30.',l:['1','2','3'],fn:v=>v.filter(x=>x<0).length>=2&&Math.abs(v[0]*v[1]*v[2]+30)<1e-9}],
+ s:`<p>א. למשל ${M('4 · (−5)')} או ${M('(−2)·10')}</p><p>ב. למשל ${M('(−8):(−2) = 4')}</p><p>ג. מכפלה חיובית ← אותו סימן; סכום שלילי ← שניהם שליליים, למשל ${M('−3, −4')}</p><p>ד. עם בדיוק שני שליליים המכפלה חיובית! לכן צריך <b>שלושה</b> שליליים, למשל ${M('(−2)·(−3)·(−5) = −30')}</p>`});
+add('השורש הריבועי',{t:'אומדן שורשים',tag:'שורשים',x:'',p:[
+ {k:'p',q:`בין אילו שני מספרים שלמים עוקבים נמצא ${M('√22')}?`,l:['מ־','עד'],a:[4,5]},
+ {k:'c',q:M('√5 ☐ 3'),o:['>','<','='],a:1},{k:'c',q:M('√18 ☐ 4'),o:['>','<','='],a:0},{k:'c',q:M('√(10+8) ☐ √10 + √8'),o:['>','<','='],a:1},
+ {k:'c',ch:1,q:'איזה מהמספרים הבאים <b>קטן</b> מהריבוע שלו?',o:['0.5','1','−2','0'],a:2}],
+ s:`<p>א. ${M('16 < 22 < 25')} ← ${M('4 < √22 < 5')}</p><p>ב. ${M('√9 = 3')} ו־${M('5 < 9')} ← ${M('<')} · ג. ${M('√16 = 4')} ו־${M('18 > 16')} ← ${M('>')}</p><p>ד. ${M('√18')} קצת יותר מ־4, ואילו ${M('√10 + √8')} יותר מ־${M('3 + 2 = 5')} ← ${M('<')}</p><p>ה. ${M('(−2)² = 4')} ו־${M('−2 < 4')}. לעומת זאת ${M('0.5² = 0.25')} קטן מ־0.5, ו־${M('1² = 1, 0² = 0')}.</p>`});
+add('שטח משולש',{t:'מלבן בלי שרטוט מדויק',tag:'מערכת צירים',ch:1,x:`צלעות המלבן ABCD מקבילות לצירים. נתון ${M('A(−6,3)')}. הקודקוד D נמצא <b>מעל</b> A, ואורך הצלע AD הוא 2. שטח המלבן 8, והקודקוד B נמצא <b>מימין</b> ל־A.`,p:[
+ {k:'p',q:'מהם שיעורי D?',l:['x','y'],a:[-6,5]},{k:'p',q:'מהם שיעורי B?',l:['x','y'],a:[-2,3]},{k:'p',q:'מהם שיעורי C?',l:['x','y'],a:[-2,5]},{k:'n',q:'מה היקף המלבן?',a:12}],
+ s:`<p>א. מעל A ב־2: ${M('D(−6, 3+2) = (−6,5)')}</p><p>ב. ${M('AB = 8 : 2 = 4')}, ימינה מ־A: ${M('B(−6+4, 3) = (−2,3)')}</p><p>ג. ${M('C(−2,5)')} · ד. ${M('2·(4+2) = 12')}</p>`});
+add('חוצה זווית במשולש',{t:'משולש שווה שוקיים וחוצה זווית',tag:'גאומטריה',ch:1,x:`במשולש ABC: ${M('AB = AC')} ו־${M('∠A = 36°')}. BD חוצה את זווית B (D על AC). השרטוט אינו מדויק.`,f:gold,p:[
+ {k:'n',q:M('∠ABC = ?'),a:72},{k:'n',q:M('∠ABD = ?'),a:36},{k:'n',q:M('∠BDC = ?'),a:72},{k:'c',q:'האם המשולש ABD שווה שוקיים?',o:['כן','לא'],a:0},{k:'c',q:'האם המשולש BDC שווה שוקיים?',o:['כן','לא'],a:0}],
+ s:`<p>א. זוויות הבסיס שוות: ${M('(180 − 36) : 2 = 72')}</p><p>ב. ${M('72 : 2 = 36')}</p><p>ג. במשולש BDC: ${M('∠DBC = 36, ∠C = 72')} ← ${M('180 − 36 − 72 = 72')}</p><p>ד. ב־ABD שתי זוויות של 36° ← כן (${M('AD = BD')}).</p><p>ה. ב־BDC שתי זוויות של 72° ← כן (${M('BD = BC')}).</p>`});
+add('סכום זוויות במרובע',{t:'אפשרי או לא אפשרי?',tag:'גאומטריה',x:'קבעו לגבי כל תיאור:',p:[
+ {k:'c',q:'משולש עם שתי זוויות ישרות',o:['אפשרי','לא אפשרי'],a:1},{k:'c',q:'משולש שווה שוקיים שזווית הבסיס שלו 95°',o:['אפשרי','לא אפשרי'],a:1},
+ {k:'c',q:'משולש שווה שוקיים שהוא גם ישר זווית',o:['אפשרי','לא אפשרי'],a:0},{k:'c',q:'מרובע ששלוש מזוויותיו 80°',o:['אפשרי','לא אפשרי'],a:0},
+ {k:'c',q:'מרובע שכל זוויותיו קהות',o:['אפשרי','לא אפשרי'],a:1},{k:'c',ch:1,q:'מרובע קעור עם שתי זוויות גדולות מ־180°',o:['אפשרי','לא אפשרי'],a:1}],
+ s:`<p>א. ${M('90+90 = 180')} – לא נשאר מקום לזווית שלישית.</p><p>ב. שתי זוויות של 95° כבר עוברות 180°.</p><p>ג. כן: ${M('90°, 45°, 45°')}</p><p>ד. כן: הרביעית ${M('360 − 240 = 120°')}</p><p>ה. ארבע זוויות מעל 90° ← הסכום מעל 360°.</p><p>ו. שתי זוויות מעל 180° ← יחד מעל 360°, ועוד שתי זוויות – בלתי אפשרי.</p>`});
+
+
+/* bank expansion: variants of each template */
+const triB=(a,b)=>`<svg viewBox="0 0 340 210" font-family="Assistant" font-size="15" fill="currentColor">
+ <polygon points="30,180 310,180 120,30" fill="var(--blueS)" stroke="var(--blue)" stroke-width="2"/>
+ <line x1="120" y1="30" x2="190" y2="180" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 4"/>
+ <text x="14" y="198" font-weight="700">A</text><text x="314" y="198" font-weight="700">B</text><text x="113" y="22" font-weight="700">C</text><text x="186" y="200" font-weight="700">D</text>
+ <text x="52" y="172">${a}°</text><text x="268" y="172">${b}°</text></svg>`;
+const numLine2=`<svg viewBox="0 0 320 70" font-family="Assistant" font-size="15" fill="currentColor">
+ <line x1="20" y1="30" x2="300" y2="30" stroke="var(--blue)" stroke-width="2"/><polygon points="300,25 310,30 300,35" fill="var(--blue)"/>
+ ${[[80,'d'],[150,'0'],[205,'e'],[270,'f']].map(([x,l])=>`<line x1="${x}" y1="23" x2="${x}" y2="37" stroke="var(--blue)" stroke-width="2"/><text x="${x}" y="58" text-anchor="middle" font-weight="700">${l}</text>`).join('')}</svg>`;
+Q.push(
+{t:'כפל וחילוק (ב)',tag:'מספרים מכוונים',x:'חשבו:',p:[
+ {k:'n',q:M('(−7)·(−8)'),a:56},{k:'n',q:M('63:(−9)'),a:-7},{k:'n',q:M('(−2)·(+5)·(−4)'),a:40},{k:'n',q:M('(−45):5·(−2)'),a:18}],
+ s:`<p>א. שווי סימן ← ${M('56')} · ב. מנוגדי סימן ← ${M('−7')}</p><p>ג. שני שליליים (זוגי) ← חיובי: ${M('40')}</p><p>ד. משמאל לימין: ${M('(−45):5 = −9')}, ${M('(−9)·(−2) = 18')}</p>`},
+{t:'כפל וחילוק במספרים עשרוניים',tag:'מספרים מכוונים',x:'חשבו:',p:[
+ {k:'n',q:M('(−0.5)·(−8)'),a:4},{k:'n',q:M('(−1.2):0.4'),a:-3},{k:'n',q:M('2.5·(−4)'),a:-10},{k:'n',q:M('(−0.6)·(−0.5)'),a:0.3}],
+ s:`<p>א. ${M('0.5·8 = 4')}, שווי סימן ← ${M('4')}</p><p>ב. ${M('12:4 = 3')} ← ${M('−3')} · ג. ${M('−10')}</p><p>ד. ${M('0.6·0.5 = 0.3')} ← ${M('0.3')}</p>`},
+{t:'סדר פעולות חשבון (ב)',tag:'סדר פעולות',x:'חשבו והקפידו על סדר פעולות החשבון:',p:[
+ {k:'n',q:M('−15 + 3·(−4)'),a:-27},{k:'n',q:M('30 − 18:(−3)'),a:36},{k:'n',q:M('(−9+4)·(−6) − 20'),a:10},{k:'n',q:M('5 − 2·(3 − 4·2) + 16:(−8)'),a:13}],
+ s:`<p>א. ${M('−15 + (−12) = −27')} · ב. ${M('30 − (−6) = 36')}</p><p>ג. ${M('(−5)·(−6) − 20 = 30 − 20 = 10')}</p><p>ד. בסוגריים ${M('3 − 8 = −5')}; ${M('5 − 2·(−5) + (−2) = 5 + 10 − 2 = 13')}</p>`},
+{t:'סדר פעולות – תרגילים ארוכים (ב)',tag:'סדר פעולות',ch:1,x:'חשבו בזהירות, שלב אחרי שלב:',p:[
+ {k:'n',q:M('(−3)·(8 − 5·2) + 40:(−4 − 6)'),a:2},{k:'n',q:M('10 − (−2)·(7 − 3·4):5'),a:8},
+ {k:'n',q:M('((−6) + (−4))·(−3) − (−5)·(−2)'),a:20},{k:'n',q:M('(−48):(2 − (−4))·(−1)'),a:8}],
+ s:`<p>א. ${M('(−3)·(−2) + 40:(−10) = 6 − 4 = 2')}</p><p>ב. ${M('7 − 12 = −5')}; ${M('(−2)·(−5) = 10')}; ${M('10:5 = 2')}; ${M('10 − 2 = 8')}</p><p>ג. ${M('(−10)·(−3) − 10 = 30 − 10 = 20')}</p><p>ד. ${M('(−48):6 = −8')}, ${M('(−8)·(−1) = 8')}</p>`},
+{t:'חזקות במספרים מכוונים (ב)',tag:'חזקות',x:'חשבו:',p:[
+ {k:'n',q:M('(−4)²'),a:16},{k:'n',q:M('−4²'),a:-16},{k:'n',q:M('(−1)²⁰'),a:1},{k:'n',q:M('(−5)³'),a:-125},{k:'n',q:M('3·(−2)² − (−1)³'),a:13},{k:'n',q:M('−2² + (−2)²'),a:0}],
+ s:`<p>א. ${M('16')} · ב. החזקה רק על 4: ${M('−16')} · ג. מעריך זוגי ← ${M('1')} · ד. ${M('−125')}</p><p>ה. ${M('3·4 − (−1) = 12 + 1 = 13')} · ו. ${M('−4 + 4 = 0')}</p>`},
+{t:'חזקות וסדר פעולות',tag:'חזקות',ch:1,x:'חשבו:',p:[
+ {k:'n',q:M('(−2)³ − 3·(−2)²'),a:-20},{k:'n',q:M('(−3)² : (−1)⁷'),a:-9},{k:'n',q:M('10 − (−3)³ : 9'),a:13},{k:'n',q:M('(4 − 7)² − (7 − 4)²'),a:0}],
+ s:`<p>א. ${M('−8 − 3·4 = −8 − 12 = −20')} · ב. ${M('9 : (−1) = −9')}</p><p>ג. ${M('(−27):9 = −3')}, ${M('10 − (−3) = 13')} · ד. ${M('(−3)² − 3² = 9 − 9 = 0')}</p>`},
+{t:'חזקות – השוואה (ב)',tag:'חזקות',x:'השלימו את הסימן המתאים או חשבו:',p:[
+ {k:'c',q:M('(3·2)² ☐ 3·2²'),o:['>','<','='],a:0},{k:'c',q:M('(3+4)² ☐ 3² + 4²'),o:['>','<','='],a:0},{k:'c',q:M('(−2)⁴ ☐ −2⁴'),o:['>','<','='],a:0},
+ {k:'c',q:M('(−1)⁹ ☐ (−1)¹⁰'),o:['>','<','='],a:1},{k:'n',q:M('2.1 · 10²'),a:210},{k:'n',q:M('10² + 10²'),a:200}],
+ s:`<p>א. ${M('36 > 12')} · ב. ${M('49 > 25')} · ג. ${M('16 > −16')} · ד. ${M('−1 < 1')}</p><p>ה. ${M('210')} · ו. ${M('100 + 100 = 200')}</p>`},
+{t:'שברים ומספרים מכוונים (ב)',tag:'מספרים מכוונים',x:'חשבו (אפשר לכתוב תשובה כשבר, למשל 3/2):',p:[
+ {k:'n',q:M(`(−${fr(2,3)}) : (−${fr(1,6)})`),a:4},{k:'n',q:M(`(−${fr(3,5)}) : ${fr(3,10)}`),a:-2},{k:'n',q:M(`(−${fr(1,4)}) · (−8)`),a:2},
+ {k:'n',q:M(fr('−'+fr(3,4),fr(3,8))),a:-2},{k:'n',q:M(fr('−6','−'+fr(2,3))),a:9},{k:'n',q:M(`(−${fr(1,2)})·(−${fr(1,2)})·(−4)`),a:-1}],
+ s:`<p>א. ${M('(2/3)·6 = 4')} · ב. ${M('−(3/5)·(10/3) = −2')} · ג. ${M('8/4 = 2')}</p><p>ד. ${M('−(3/4)·(8/3) = −2')} · ה. ${M('6·(3/2) = 9')} · ו. ${M('(1/4)·(−4) = −1')}</p>`},
+{t:'האם יש פתרון? (ב)',tag:'מספרים מכוונים',x:'פתרו את התרגילים. אם לתרגיל <b>אין פתרון</b> – כתבו "אין פתרון".',p:[
+ {k:'n',q:M('0:(−7)'),a:0},{k:'n',q:M('(−9):(4 − 4)'),a:'none'},{k:'n',q:M('(3 − 3)·(−8)'),a:0},{k:'n',q:M('5:(−2 + 2)·0'),a:'none'}],
+ s:`<p>א. מותר לחלק את 0 ← ${M('0')} · ב. חילוק ב־0 ← <b>אין פתרון</b></p><p>ג. ${M('0·(−8) = 0')} · ד. קודם מחלקים ב־0 – <b>אין פתרון</b>, גם אם אחר כך כופלים ב־0.</p>`},
+{t:'סימן המכפלה (ב)',tag:'מספרים מכוונים',x:'קבעו אם תוצאת המכפלה חיובית, שלילית או אפס:',p:[
+ {k:'c',q:M('(−1.5)·(−2)·(−3)·(−4)'),o:['חיובית','שלילית','אפס'],a:0},
+ {k:'c',q:M('(−2)·(−4)·(−6)·…·(−20)'),o:['חיובית','שלילית','אפס'],a:0},
+ {k:'c',q:M('(−1)·(−3)·(−5)·(−7)·(−9)'),o:['חיובית','שלילית','אפס'],a:1},
+ {k:'c',q:M('(−7)·3·(−2)·0'),o:['חיובית','שלילית','אפס'],a:2}],
+ s:`<p>א. ארבעה שליליים (זוגי) ← חיובית · ב. ${M('2,4,…,20')} הם עשרה מספרים ← זוגי ← חיובית</p><p>ג. חמישה שליליים ← שלילית · ד. יש 0 ← אפס</p>`},
+{t:'ציר מספרים ואותיות (ב)',tag:'מספרים מכוונים',x:'על ציר המספרים מסומנים d, e ו־f. קבעו לגבי כל ביטוי:',f:numLine2,p:[
+ {k:'c',q:M('d·e'),o:['חיובי','שלילי'],a:1},{k:'c',q:M('e·f'),o:['חיובי','שלילי'],a:0},{k:'c',q:M('d : f'),o:['חיובי','שלילי'],a:1},
+ {k:'c',q:M('d·d'),o:['חיובי','שלילי'],a:0},{k:'c',q:M('f − e'),o:['חיובי','שלילי'],a:0},{k:'c',ch:1,q:M('d·e·f'),o:['חיובי','שלילי'],a:1}],
+ s:`<p>d שלילי, e ו־f חיוביים, ו־f גדול מ־e.</p><p>א. שלילי·חיובי ← שלילי · ב. חיובי · ג. שלילי · ד. שלילי·שלילי ← חיובי · ה. f מימין ל־e ← חיובי · ו. גורם שלילי אחד ← שלילי</p>`},
+{t:'המספר החסר (ב)',tag:'מספרים מכוונים',x:'מצאו את המספר שבמשבצת:',p:[
+ {k:'n',q:M('☐·(−9) = −54'),a:6},{k:'n',q:M('(−56):☐ = −8'),a:7},{k:'n',q:M('☐:(−3) = 12'),a:-36},{k:'n',q:M('☐·(−1) = 15'),a:-15}],
+ s:`<p>א. ${M('6·(−9) = −54')} · ב. ${M('(−56):7 = −8')} · ג. ${M('(−36):(−3) = 12')} · ד. ${M('(−15)·(−1) = 15')}</p>`},
+{t:'הציעו משלכם (ב)',tag:'מספרים מכוונים',x:'יש הרבה תשובות נכונות – הבדיקה בודקת שהתשובה שלכם מתאימה.',p:[
+ {k:'f',q:'שני מספרים <b>שליליים</b> שמכפלתם 24.',l:['ראשון','שני'],fn:([a,b])=>a<0&&b<0&&Math.abs(a*b-24)<1e-9,ex:[-4,-6]},
+ {k:'f',q:'שני מספרים שסכומם 0 ומכפלתם שלילית.',l:['ראשון','שני'],fn:([a,b])=>Math.abs(a+b)<1e-9&&a*b<0,ex:[3,-3]},
+ {k:'f',q:'שלושה מספרים, <b>בדיוק אחד</b> מהם חיובי, שמכפלתם 12.',l:['1','2','3'],fn:v=>v.filter(x=>x>0).length===1&&Math.abs(v[0]*v[1]*v[2]-12)<1e-9,ex:[3,-2,-2]},
+ {k:'f',ch:1,q:'שני מספרים שמנתם (ראשון חלקי שני) −1, והפרשם (ראשון פחות שני) 10.',l:['ראשון','שני'],fn:([a,b])=>b!==0&&Math.abs(a/b+1)<1e-9&&Math.abs(a-b-10)<1e-9,ex:[5,-5]}],
+ s:`<p>א. למשל ${M('(−4)·(−6)')} · ב. מספרים נגדיים, למשל ${M('3, −3')}</p><p>ג. אחד חיובי ושניים שליליים, למשל ${M('3·(−2)·(−2) = 12')}</p><p>ד. מנה ${M('−1')} ← מספרים נגדיים. ${M('a − (−a) = 2a = 10')} ← ${M('5')} ו־${M('−5')}</p>`},
+{t:'טמפרטורה בלילה',tag:'בעיה מילולית',x:`בשעה 1:00 בלילה הטמפרטורה בצפת הייתה ${M('3°C')}. בכל שעה ירדה הטמפרטורה ב־${M('2°C')}. בקצרין הטמפרטורה תמיד גבוהה ב־${M('7°C')} מבצפת.`,p:[
+ {k:'n',q:'מה הטמפרטורה בצפת בשעה 6:00?',a:-7},{k:'n',q:'מה הטמפרטורה בקצרין בשעה 6:00?',a:0},{k:'n',q:`כמה שעות אחרי 1:00 תגיע הטמפרטורה בצפת ל־${M('−11°C')}?`,a:7}],
+ s:`<p>א. 5 שעות: ${M('3 + 5·(−2) = −7')} · ב. ${M('−7 + 7 = 0')}</p><p>ג. ירידה של ${M('3 − (−11) = 14')} מעלות, ${M('14 : 2 = 7')} שעות.</p>`},
+{t:'מאזן קלורי של דוב',tag:'בעיה מילולית',x:'בתרדמת חורף דוב לא אוכל, וגופו "שורף" כ־4,000 קלוריות בכל יום. המאזן הקלורי מתחיל ב־0.',p:[
+ {k:'n',q:'מה המאזן בסוף השבוע הראשון?',a:-28000},{k:'n',q:'מה המאזן אחרי 30 ימים?',a:-120000},{k:'n',q:`אחרי כמה ימים יגיע המאזן ל־${M('−200,000')}?`,a:50}],
+ s:`<p>א. ${M('7·(−4000) = −28,000')} · ב. ${M('30·(−4000) = −120,000')} · ג. ${M('(−200,000):(−4000) = 50')}</p>`},
+{t:'מאזן יבוא־יצוא',tag:'בעיה מילולית',x:'מאזן = יצוא פחות יבוא. בשנה מסוימת גרמניה ייצאה סחורות ב־1,562 מיליארד דולר וייבאה ב־1,362. ארה"ב ייצאה ב־3,433 וייבאה ב־4,333.',p:[
+ {k:'n',q:'מה המאזן של גרמניה?',a:200},{k:'n',q:'מה המאזן של ארה"ב?',a:-900},{k:'n',q:'אם המאזן של ארה"ב יישאר זהה, מה המאזן הכולל שלה ב־4 שנים?',a:-3600}],
+ s:`<p>א. ${M('1562 − 1362 = 200')} · ב. ${M('3433 − 4333 = −900')} · ג. ${M('4·(−900) = −3600')}</p>`},
+{t:'השורש הריבועי (ב)',tag:'שורשים',x:'חשבו:',p:[
+ {k:'n',q:M('√121'),a:11},{k:'n',q:M('√0.49'),a:0.7},{k:'n',q:M('√(25/36)'),a:5/6},{k:'n',q:M('√(9+16)'),a:5},{k:'n',q:M('√9 + √16'),a:7},
+ {k:'p',q:`בין אילו שני מספרים שלמים עוקבים נמצא ${M('√30')}?`,l:['מ־','עד'],a:[5,6]}],
+ s:`<p>א. ${M('11')} · ב. ${M('0.7')} · ג. ${M('5/6')} · ד. ${M('√25 = 5')} · ה. ${M('3 + 4 = 7')}</p><p>ו. ${M('25 < 30 < 36')} ← ${M('5 < √30 < 6')}</p>`},
+{t:'ריבוע ושורש (ב)',tag:'שורשים',x:'חנות ריבועית שטחה 400 מ"ר.',p:[
+ {k:'n',q:'מה אורך צלע החנות (מ׳)?',a:20},{k:'n',q:'אם כל צלע תוקטן ב־5 מ׳, מה יהיה השטח (מ"ר)?',a:225},{k:'n',q:'היקפו של ריבוע אחר הוא 36 ס"מ. מה שטחו?',a:81}],
+ s:`<p>א. ${M('√400 = 20')} · ב. ${M('15² = 225')} · ג. צלע ${M('36:4 = 9')}, שטח ${M('81')}</p>`},
+{t:'אומדן שורשים (ב)',tag:'שורשים',x:'',p:[
+ {k:'p',q:`בין אילו שני מספרים שלמים עוקבים נמצא ${M('√40')}?`,l:['מ־','עד'],a:[6,7]},
+ {k:'c',q:M('√10 ☐ 3'),o:['>','<','='],a:0},{k:'c',q:M('√50 ☐ 7'),o:['>','<','='],a:0},{k:'c',q:M('√(36+64) ☐ √36 + √64'),o:['>','<','='],a:1},
+ {k:'c',ch:1,q:'איזה מהמספרים הבאים <b>גדול</b> מהריבוע שלו?',o:['2','−1','0.3','1'],a:2}],
+ s:`<p>א. ${M('36 < 40 < 49')} · ב. ${M('10 > 9')} ← ${M('>')} · ג. ${M('50 > 49')} ← ${M('>')}</p><p>ד. ${M('10 < 14')} ← ${M('<')} · ה. ${M('0.3² = 0.09 < 0.3')}</p>`},
+{t:'מלבן במערכת צירים (ב)',tag:'מערכת צירים',x:`הנקודות ${M('A(−4,3)')}, ${M('B(2,3)')}, ${M('C(2,−1)')} הן שלושה קודקודים של המלבן ABCD.`,
+ f:grid({x0:-5,x1:4,y0:-3,y1:5,pts:[{x:-4,y:3,l:'A',dx:-14},{x:2,y:3,l:'B'},{x:2,y:-1,l:'C',dy:14}]}),p:[
+ {k:'p',q:'מהם שיעורי הקודקוד D?',l:['x','y'],a:[-4,-1]},{k:'n',q:'מה היקף המלבן?',a:20},{k:'n',q:'מה שטח המלבן?',a:24},
+ {k:'c',q:'באיזה רביע נמצאת הנקודה A?',o:['ראשון','שני','שלישי','רביעי'],a:1},{k:'c',q:`הנקודה ${M('(0,1)')} נמצאת:`,o:['בתוך המלבן','על צלע','מחוץ למלבן'],a:0}],
+ s:`<p>א. ${M('D(−4,−1)')} · ב. ${M('AB = 6, BC = 4')}, היקף ${M('20')} · ג. ${M('24')}</p><p>ד. ${M('(−,+)')} ← שני · ה. x בין ${M('−4')} ל־2 ו־y בין ${M('−1')} ל־3 ← בתוך</p>`},
+{t:'רביעים ומרחקים מהצירים',tag:'מערכת צירים',x:'',p:[
+ {k:'c',q:`הנקודה ${M('(−3,5)')} נמצאת ב:`,o:['רביע I','רביע II','רביע III','רביע IV','על ציר'],a:1},
+ {k:'c',q:`הנקודה ${M('(4,−2)')} נמצאת ב:`,o:['רביע I','רביע II','רביע III','רביע IV','על ציר'],a:3},
+ {k:'c',q:`הנקודה ${M('(0,−3)')} נמצאת ב:`,o:['רביע I','רביע II','רביע III','רביע IV','על ציר'],a:4},
+ {k:'n',q:`מה המרחק של ${M('(−5,2)')} מציר ה־y?`,a:5},{k:'n',q:`מה המרחק של ${M('(−5,2)')} מציר ה־x?`,a:2}],
+ s:`<p>א. ${M('(−,+)')} ← II · ב. ${M('(+,−)')} ← IV · ג. x = 0 ← על ציר ה־y</p><p>ד. המרחק מציר y הוא ${M('|x| = 5')} · ה. המרחק מציר x הוא ${M('|y| = 2')}</p>`},
+{t:'אורכי קטעים',tag:'מערכת צירים',x:'חשבו את אורכי הקטעים (הגדול פחות הקטן):',p:[
+ {k:'n',q:`${M('A(−3,4)')} ו־${M('B(5,4)')}`,a:8},{k:'n',q:`${M('C(2,−6)')} ו־${M('D(2,3)')}`,a:9},{k:'n',q:`${M('E(−7,−2)')} ו־${M('F(−1,−2)')}`,a:6},
+ {k:'p',ch:1,q:`נקודה נמצאת בגובה של ${M('A(−5,2)')}, מימין לה, במרחק 6 ממנה. מהם שיעוריה?`,l:['x','y'],a:[1,2]}],
+ s:`<p>א. ${M('5 − (−3) = 8')} · ב. ${M('3 − (−6) = 9')} · ג. ${M('−1 − (−7) = 6')}</p><p>ד. ${M('(−5 + 6 , 2) = (1,2)')}</p>`},
+{t:'שטח משולש (ב)',tag:'מערכת צירים',x:`נתון משולש שקודקודיו ${M('K(−3,−2)')}, ${M('L(3,−2)')}, ${M('M(0,3)')}.`,
+ f:grid({x0:-4,x1:4,y0:-3,y1:4,pts:[{x:-3,y:-2,l:'K',dx:-14,dy:14},{x:3,y:-2,l:'L',dy:14},{x:0,y:3,l:'M',dx:6}],poly:[[[-3,-2],[3,-2],[0,3]]]}),p:[
+ {k:'n',q:'מה אורך הבסיס KL?',a:6},{k:'n',q:'מה הגובה מ־M לבסיס?',a:5},{k:'n',q:'מה שטח המשולש?',a:15}],
+ s:`<p>א. ${M('3 − (−3) = 6')} · ב. ${M('3 − (−2) = 5')} · ג. ${M('6·5:2 = 15')}</p>`},
+{t:'משולשים מיוחדים (ב)',tag:'גאומטריה',x:'',p:[
+ {k:'n',q:'במשולש שווה שוקיים זווית הראש 50°. מה זווית בסיס?',a:65},{k:'n',q:'במשולש שווה שוקיים זווית הבסיס 72°. מה זווית הראש?',a:36},
+ {k:'n',q:'צלע משולש שווה צלעות היא 8 ס"מ. מה ההיקף?',a:24},{k:'n',q:'היקף משולש שווה שוקיים 30 ס"מ והבסיס 8 ס"מ. מה אורך שוק?',a:11}],
+ s:`<p>א. ${M('(180 − 50):2 = 65')} · ב. ${M('180 − 144 = 36')}</p><p>ג. ${M('3·8 = 24')} · ד. ${M('(30 − 8):2 = 11')}</p>`},
+{t:'חוצה זווית במשולש (ב)',tag:'גאומטריה',x:`במשולש ABC: ${M('∠A = 80°')}, ${M('∠B = 40°')}. CD חוצה את זווית C. (השרטוט אינו מדויק.)`,f:triB(80,40),p:[
+ {k:'n',q:M('∠ACB = ?'),a:60},{k:'n',q:M('∠ACD = ?'),a:30},{k:'n',q:M('∠ADC = ?'),a:70},{k:'n',q:M('∠BDC = ?'),a:110}],
+ s:`<p>א. ${M('180 − 80 − 40 = 60')} · ב. ${M('30')} · ג. ${M('180 − 80 − 30 = 70')} · ד. ${M('180 − 70 = 110')}</p>`},
+{t:'זוויות במשולש ובמרובע (ב)',tag:'גאומטריה',x:'',p:[
+ {k:'n',q:'במרובע שלוש זוויות הן 100°, 75° ו־120°. מה הרביעית?',a:65},{k:'n',q:'במשולש שתי זוויות הן 55° ו־65°. מה השלישית?',a:60},
+ {k:'c',q:'מרובע שזוויותיו 200°, 50°, 60°, 50° הוא:',o:['קמור','קעור'],a:1},
+ {k:'n',ch:1,q:`זוויות מרובע הן ${M('x, x, 2x, 2x')}. מה גודל הזווית הגדולה?`,a:120}],
+ s:`<p>א. ${M('360 − 295 = 65')} · ב. ${M('180 − 120 = 60')} · ג. זווית מעל 180° ← קעור</p><p>ד. ${M('6x = 360')} ← ${M('x = 60')}, הגדולה ${M('120°')}</p>`},
+{t:'אפשרי או לא אפשרי? (ב)',tag:'גאומטריה',x:'קבעו לגבי כל תיאור:',p:[
+ {k:'c',q:'משולש שזוויותיו 30°, 60°, 90°',o:['אפשרי','לא אפשרי'],a:0},{k:'c',q:'משולש שווה צלעות עם זווית של 70°',o:['אפשרי','לא אפשרי'],a:1},
+ {k:'c',q:'מרובע שכל זוויותיו ישרות',o:['אפשרי','לא אפשרי'],a:0},{k:'c',q:'משולש עם שתי זוויות קהות',o:['אפשרי','לא אפשרי'],a:1},
+ {k:'c',ch:1,q:'מרובע שזוויותיו 170°, 170°, 10°, 10°',o:['אפשרי','לא אפשרי'],a:0}],
+ s:`<p>א. סכום 180 ← אפשרי · ב. בשווה צלעות כל זווית 60° · ג. מלבן · ד. סכום מעל 180°</p><p>ה. ${M('170+170+10+10 = 360')} וכולן קטנות מ־180° ← אפשרי (מרובע קמור)</p>`},
+{t:'הזזה, שיקוף וסיבוב (ב)',tag:'טרנספורמציות',x:`נתון משולש ${M('A(1,2)')}, ${M('B(4,2)')}, ${M('C(1,5)')}. מזיזים אותו כך ש־A עובר ל־${M('(−2,−1)')}.`,
+ f:grid({x0:-5,x1:5,y0:-5,y1:6,pts:[{x:1,y:2,l:'A',dx:-14,dy:14},{x:4,y:2,l:'B',dy:14},{x:1,y:5,l:'C'}],poly:[[[1,2],[4,2],[1,5]]]}),p:[
+ {k:'p',q:'לאן עובר B?',l:['x','y'],a:[1,-1]},{k:'p',q:'לאן עובר C?',l:['x','y'],a:[-2,2]},
+ {k:'p',q:'מה תמונת B בשיקוף בציר y?',l:['x','y'],a:[-4,2]},{k:'p',q:'מה תמונת C בחצי סיבוב סביב ראשית הצירים?',l:['x','y'],a:[-1,-5]},{k:'n',q:'מה שטח המשולש?',a:4.5}],
+ s:`<p>ההזזה: 3 שמאלה ו־3 למטה.</p><p>א. ${M('B(1,−1)')} · ב. ${M('C(−2,2)')} · ג. שיקוף בציר y מחליף סימן ל־x: ${M('(−4,2)')}</p><p>ד. ${M('(−1,−5)')} · ה. ${M('3·3:2 = 4.5')}</p>`},
+{t:'מצאו את הטעות (ב)',tag:'חזקות',x:`דנה פתרה: ${M('−3² + (−2)³ = 9 + 8 = 17')}`,p:[
+ {k:'n',q:'מהי התוצאה הנכונה?',a:-17},{k:'s',q:'מה היו הטעויות של דנה? כתבו במקום לחישובים.'}],
+ s:`<p>${M('−3² = −9')} (החזקה רק על 3), ו־${M('(−2)³ = −8')} (מעריך אי־זוגי).</p><p>${M('−9 + (−8) = −17')}</p>`},
+{t:'מלבן בלי שרטוט מדויק (ב)',tag:'מערכת צירים',ch:1,x:`צלעות המלבן ABCD מקבילות לצירים. ${M('A(2,−1)')}. הקודקוד B נמצא <b>משמאל</b> ל־A במרחק 5. שטח המלבן 15, ו־C נמצא <b>מתחת</b> ל־B.`,p:[
+ {k:'p',q:'מהם שיעורי B?',l:['x','y'],a:[-3,-1]},{k:'p',q:'מהם שיעורי C?',l:['x','y'],a:[-3,-4]},{k:'p',q:'מהם שיעורי D?',l:['x','y'],a:[2,-4]},{k:'n',q:'מה היקף המלבן?',a:16}],
+ s:`<p>א. ${M('(2 − 5, −1) = (−3,−1)')} · ב. ${M('BC = 15:5 = 3')}, למטה: ${M('(−3,−4)')}</p><p>ג. ${M('D(2,−4)')} · ד. ${M('2·(5+3) = 16')}</p>`}
+);
+Q.forEach((q,i)=>q.id=i);
+
+/* math keypad */
+const KEYS=[['7'],['8'],['9'],[':','op'],['⌫','fn'],['4'],['5'],['6'],['·','op'],['(','op'],['1'],['2'],['3'],['−','op'],[')','op'],['0'],['.'],['=','op'],['+','op'],['²','op'],['/','op'],['√','op'],[' ','fn','רווח'],['\n','fn','שורה ↵'],['C','fn','ניקוי']];
+/* storage */
+const KEY='z7exam-v3';let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const heb='אבגדהוזחטי';
+
+function num(s){s=String(s||'').trim().replace(/[−–]/g,'-').replace(/,/g,'.').replace(/[°\s]/g,'').replace(/^\((.*)\)$/,'$1');
+ if(!s)return NaN;const m=s.match(/^([-+]?\d*\.?\d+)\/([-+]?\d*\.?\d+)$/);if(m)return +m[1]/+m[2];return /^[-+]?\d*\.?\d+$/.test(s)?+s:NaN}
+const eq=(a,b)=>Math.abs(a-b)<1e-9;
+
+function render(ids){$('#qs').innerHTML=ids.map((i,n)=>{const q=Q[i];return `<article class="q${q.ch?' ch':''}" id="q${i}"><header><span class="qn">${n+1}</span><h3>${q.t}</h3>${q.ch?'<span class="tag ch">★ מאתגרת</span>':''}<span class="tag">${q.tag}</span></header>
+ ${q.x?`<p class="qt">${q.x}</p>`:''}${q.f?`<div class="fig">${q.f}</div>`:''}
+ <ol class="parts">${q.p.map((p,j)=>{const id=`${i}-${j}`;let a='';
+  if(p.k==='n')a=`<div class="ans"><input type="text" data-id="${id}" aria-label="תשובה לסעיף ${heb[j]}"></div>`;
+  else if(p.k==='p'||p.k==='f')a=`<div class="ans" dir="ltr">${p.l.map((l,z)=>`<label>${l}<input type="text" data-id="${id}" data-z="${z}" style="width:5em;margin-inline-start:4px"></label>`).join('')}</div>`;
+  else if(p.k==='c')a=`<div class="mc" data-id="${id}">${p.o.map((o,z)=>`<button type="button" data-z="${z}">${o}</button>`).join('')}</div>`;
+  else a=`<div class="ans self">בדקו מול הפתרון</div>`;
+  return `<li class="part" data-id="${id}"><span class="lb">${heb[j]}.${p.ch?'<span class="star">★</span>':''}</span><span class="pr">${p.q}</span>${a}<span class="mark"></span></li>`}).join('')}</ol>
+ <details class="scratch"><summary>✎ מקום לחישובים</summary><div class="pad"><canvas aria-label="דף טיוטה לכתיבה ביד"></canvas>
+  <div class="padbar"><button type="button" class="on" data-m="pen">עט</button><button type="button" data-m="er">מחק</button><button type="button" data-m="clr">ניקוי הדף</button></div>
+  <div class="mk"><button type="button" class="mkT" aria-expanded="false">מקלדת מתמטית</button>
+   <div class="mkBox" hidden><textarea class="mtx" data-math="${i}" inputmode="none" autocomplete="off" spellcheck="false" rows="4" placeholder="כתבו חישוב בעזרת המקשים"></textarea>
+   <div class="keys">${KEYS.map(k=>`<button type="button" data-k="${k[0]}"${k[1]?` class="${k[1]}"`:''}>${k[2]||k[0]}</button>`).join('')}</div></div></div>
+  <textarea data-note="${i}" placeholder="אפשר גם להקליד כאן חישובים והסברים"></textarea></div></details>
+ <div class="qbar"><button class="btn" data-check="${i}">בדיקה</button><button class="btn2" data-sol="${i}">הצגת פתרון</button></div>
+ <div class="sol" hidden>${q.s}</div></article>`}).join('');
+
+
+document.querySelectorAll('#qs input[data-id]').forEach(el=>{const k=el.dataset.id+(el.dataset.z?':'+el.dataset.z:'');if(st[k]!=null)el.value=st[k]});
+document.querySelectorAll('#qs .mc').forEach(g=>{const k=g.dataset.id;if(st[k]!=null)g.querySelector(`[data-z="${st[k]}"]`)?.classList.add('sel')});
+document.querySelectorAll('#qs textarea[data-note]').forEach(t=>{const k='note'+t.dataset.note;if(st[k])t.value=st[k]});
+document.querySelectorAll('#qs textarea[data-math]').forEach(t=>{const k='math'+t.dataset.math;if(st[k])t.value=st[k]});
+document.querySelectorAll('details.scratch').forEach(d=>{const cv=d.querySelector('canvas');let ctx,mode='pen',draw=false,ready=false;
+ function setup(){const r=cv.getBoundingClientRect(),dp=window.devicePixelRatio||1;cv.width=r.width*dp;cv.height=r.height*dp;ctx=cv.getContext('2d');ctx.scale(dp,dp);ctx.lineCap='round';ctx.lineJoin='round';ready=true}
+ d.addEventListener('toggle',()=>{if(d.open&&!ready)setup()});
+ const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ cv.addEventListener('pointerdown',e=>{if(!ready)setup();draw=true;cv.setPointerCapture(e.pointerId);const[x,y]=pos(e);ctx.beginPath();ctx.moveTo(x,y);
+  ctx.globalCompositeOperation=mode==='er'?'destination-out':'source-over';ctx.lineWidth=mode==='er'?22:2.4;ctx.strokeStyle=getComputedStyle(document.body).color});
+ cv.addEventListener('pointermove',e=>{if(!draw)return;const[x,y]=pos(e);ctx.lineTo(x,y);ctx.stroke()});
+ const up=()=>{draw=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ d.querySelector('.padbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.m==='clr'){if(ready)ctx.clearRect(0,0,cv.width,cv.height);return}
+  mode=b.dataset.m;d.querySelectorAll('.padbar button').forEach(x=>x.classList.toggle('on',x===b))})});
+
+}
+
+function checkQ(i){const q=Q[i];let ok=0,tot=0;q.p.forEach((p,j)=>{const id=`${i}-${j}`,li=document.querySelector(`.part[data-id="${id}"]`),mk=li.querySelector('.mark');li.classList.remove('ok','no');mk.textContent='';
+ if(p.k==='s')return;tot++;let good=false;
+ if(p.k==='n'){const raw=li.querySelector('input').value;good=p.a==='none'?/אין/.test(raw):eq(num(raw),p.a)}
+ else if(p.k==='f'){const v=[...li.querySelectorAll('input')].map(x=>num(x.value));good=v.every(x=>!isNaN(x))&&p.fn(v)}
+ else if(p.k==='p'){const v=[...li.querySelectorAll('input')].map(x=>num(x.value));good=v.every((x,z)=>eq(x,p.a[z]))}
+ else{const s=li.querySelector('.sel');good=!!s&&+s.dataset.z===p.a}
+ if(good)ok++;li.classList.add(good?'ok':'no');mk.textContent=good?'✓':'✗'});return[ok,tot]}
+
+/* exam builder */
+const ORDER=['מספרים מכוונים','סדר פעולות','חזקות','בעיה מילולית','שורשים','מערכת צירים','טרנספורמציות','גאומטריה'];
+const tg=q=>ORDER.includes(q.tag)?q.tag:(q.tag==='סדר פעולות חשבון'?'סדר פעולות':q.tag);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+$('#tSel').innerHTML+=ORDER.filter(t=>Q.some(q=>tg(q)===t)).map(t=>`<option>${t}</option>`).join('');
+$('#nSel').querySelector('[value=all]').textContent=`כל המאגר (${Q.length})`;
+let curEx=[];
+function build(){const t=$('#tSel').value,nv=$('#nSel').value;let pool=Q.filter(q=>!t||tg(q)===t).map(q=>q.id);
+ const n=nv==='all'?pool.length:Math.min(+nv,pool.length);let pick=[];
+ if(!t){const ch=shuf(pool.filter(i=>Q[i].ch)).slice(0,Math.min(2,n));pick=ch.slice();
+  const groups={};shuf(pool.filter(i=>!pick.includes(i))).forEach(i=>(groups[tg(Q[i])]=groups[tg(Q[i])]||[]).push(i));
+  const keys=shuf(Object.keys(groups));while(pick.length<n){let added=false;for(const k of keys){if(pick.length>=n)break;const g=groups[k];if(g.length){pick.push(g.pop());added=true}}if(!added)break}}
+ else pick=shuf(pool).slice(0,n);
+ pick.sort((a,b)=>ORDER.indexOf(tg(Q[a]))-ORDER.indexOf(tg(Q[b]))||a-b);return pick}
+function show(ids){curEx=ids;st.cur=ids;save();render(ids);$('#score').textContent='–';$('#report').textContent=''}
+$('#newExam').addEventListener('click',()=>{for(const i of curEx)Object.keys(st).forEach(k=>{if(k.startsWith(i+'-')||k==='note'+i)delete st[k]});show(build())});
+$('#nSel').addEventListener('change',()=>show(build()));$('#tSel').addEventListener('change',()=>show(build()));
+/* answers: delegated */
+$('#qs').addEventListener('input',e=>{const el=e.target;if(el.matches('input[data-id]')){st[el.dataset.id+(el.dataset.z?':'+el.dataset.z:'')]=el.value;save()}
+ else if(el.matches('textarea[data-note]')){st['note'+el.dataset.note]=el.value;save()}
+ else if(el.matches('textarea[data-math]')){st['math'+el.dataset.math]=el.value;save()}});
+$('#qs').addEventListener('click',e=>{const t=e.target.closest('.mkT');if(t){const box=t.nextElementSibling,o=box.hidden;box.hidden=!o;t.setAttribute('aria-expanded',o);t.classList.toggle('on',o);if(o)box.querySelector('textarea').focus({preventScroll:true});return}
+ const b=e.target.closest('.keys button');if(!b)return;const ta=b.closest('.mkBox').querySelector('textarea');const k=b.dataset.k.replace('\\n','\n');
+ let a=ta.selectionStart??ta.value.length,z=ta.selectionEnd??a,v=ta.value;
+ if(k==='C'){v='';a=0}else if(k==='⌫'){if(a===z&&a>0)a--;v=v.slice(0,a)+v.slice(z)}else{v=v.slice(0,a)+k+v.slice(z);a+=k.length}
+ ta.value=v;ta.setSelectionRange(a,a);ta.focus({preventScroll:true});st['math'+ta.dataset.math]=v;save()});
+$('#qs').addEventListener('click',e=>{const b=e.target.closest('.mc button');if(!b)return;const g=b.parentElement;g.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');st[g.dataset.id]=b.dataset.z;save()});
+$('#qs').addEventListener('click',e=>{const c=e.target.closest('[data-check]'),s=e.target.closest('[data-sol]');
+ if(c)checkQ(+c.dataset.check);
+ if(s){const box=s.closest('.q').querySelector('.sol');box.hidden=!box.hidden;s.textContent=box.hidden?'הצגת פתרון':'הסתרת פתרון'}});
+
+$('#checkAll').addEventListener('click',()=>{let ok=0,tot=0;const weak={};curEx.forEach(i=>{const q=Q[i];const[a,b]=checkQ(i);ok+=a;tot+=b;if(a<b)weak[q.tag]=(weak[q.tag]||0)+(b-a)});
+ const pct=Math.round(ok/tot*100);$('#score').textContent=`${ok} מתוך ${tot} סעיפים (${pct}%)`;
+ const w=Object.keys(weak);$('#report').textContent=w.length?`כדאי לחזור על: ${w.join(' · ')}. לחצו "הצגת פתרון" ליד השאלות המסומנות באדום.`:'כל הכבוד! כל הסעיפים נכונים.'});
+$('#reset').addEventListener('click',()=>{document.querySelectorAll('#qs .mtx').forEach(x=>x.value='');const c=st.cur;st={cur:c};save();document.querySelectorAll('#qs input').forEach(x=>x.value='');document.querySelectorAll('#qs textarea').forEach(x=>x.value='');
+ document.querySelectorAll('#qs .sel').forEach(x=>x.classList.remove('sel'));document.querySelectorAll('#qs .part').forEach(x=>{x.classList.remove('ok','no');x.querySelector('.mark').textContent=''});
+ document.querySelectorAll('#qs .sol').forEach(x=>x.hidden=true);document.querySelectorAll('[data-sol]').forEach(x=>x.textContent='הצגת פתרון');$('#score').textContent='–';$('#report').textContent=''});
+
+/* first exam */
+{const ok=Array.isArray(st.cur)&&st.cur.length&&st.cur.every(i=>Q[i]);show(ok?st.cur:build())}
+
+/* drill */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const NZ=(a,b)=>{let n=0;while(!n)n=R(a,b);return n};
+const P=n=>n<0?`(${N(n)})`:`${n}`;const F=n=>N(n);
+const G={
+ mul(){const a=NZ(-12,12),b=NZ(-12,12);return Math.random()<.5?{q:`${F(a)} · ${P(b)}`,a:a*b}:{q:`${F(a*b)} : ${P(b)}`,a:a}},
+ ops(){const t=R(1,4),a=NZ(-9,9),b=NZ(-9,9),c=NZ(-6,6),d=NZ(-6,6);
+  if(t===1)return{q:`${F(a)} + ${P(b)} · ${P(c)}`,a:a+b*c};
+  if(t===2)return{q:`(${F(a)} − ${P(b)}) · ${P(c)}`,a:(a-b)*c};
+  if(t===3){const k=b*c;return{q:`${F(a)} − ${P(k)} : ${P(c)}`,a:a-b}}
+  return{q:`${F(a)} · ${P(b)} − ${P(c)} · ${P(d)}`,a:a*b-c*d}},
+ pow(){const t=R(1,3),n=R(1,5),k=R(2,3);
+  if(t===1)return{q:`(${N(-n)})<sup>${k}</sup>`,a:(-n)**k};
+  if(t===2)return{q:`${N(-n)}<sup>${k}</sup>`,a:-(n**k),h:'שימו לב: אין סוגריים – החזקה רק על המספר.'};
+  const K=R(5,20);return{q:`(−1)<sup>${K}</sup>`,a:(-1)**K}},
+ sqrt(){const t=R(1,3),n=R(2,15);
+  if(t===1)return{q:`√${n*n}`,a:n};
+  if(t===2){const m=R(1,9);return{q:`√${(m*m/100).toFixed(2).replace(/0$/,'')}`,a:m/10}}
+  const x=R(5,120);let r=Math.floor(Math.sqrt(x));if(r*r===x)return{q:`√${x}`,a:r};return{q:`<span class="m">√${x}</span> נמצא בין <span class="m">?</span> ל־<span class="m">${r+1}</span>`,a:r,h:'כתבו את המספר השלם הקטן.'}},
+ quad(){let x=NZ(-9,9),y=NZ(-9,9);const a=x>0&&y>0?1:x<0&&y>0?2:x<0?3:4;return{q:`(${N(x)} , ${N(y)})`,a,h:'באיזה רביע? כתבו 1, 2, 3 או 4.'}}};
+let dt='mul',cur,dok=0,dall=0,ds=0,answered=false;
+function nextD(){cur=G[dt]();answered=false;$('#dq').innerHTML=cur.q;$('#dq').style.direction=/[\u0590-\u05FF]/.test(cur.q)?'rtl':'ltr';$('#din').value='';$('#dfb').textContent='';$('#dnote').textContent=cur.h||'';$('#din').focus({preventScroll:true})}
+function checkD(){if(answered){nextD();return}const v=num($('#din').value);if(isNaN(v)){$('#dfb').textContent='כתבו מספר';$('#dfb').style.color='var(--mute)';return}
+ answered=true;dall++;const g=eq(v,cur.a);if(g){dok++;ds++}else ds=0;
+ $('#dfb').textContent=g?'נכון! ✓':`לא בדיוק – התשובה היא ${N(cur.a)}`;$('#dfb').style.color=g?'var(--green)':'var(--red)';
+ $('#dok').textContent=dok;$('#dall').textContent=dall;$('#dstreak').textContent=ds}
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dt=b.dataset.t;$('#seg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));nextD()});
+$('#dcheck').addEventListener('click',checkD);$('#dnext').addEventListener('click',nextD);
+$('#din').addEventListener('keydown',e=>{if(e.key==='Enter')checkD()});
+nextD();
+}
+</script>
+</body>
+</html>
