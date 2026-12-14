@@ -77,6 +77,9 @@ input:focus,textarea:focus,button:focus-visible,select:focus-visible{outline:3px
 .mc button,.seg button,.qn,.dq,input[type=text]{direction:ltr;unicode-bidi:isolate}
 .mc button{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);font-weight:600}
 .mc button.sel{border-color:var(--blue);background:var(--blueS);color:var(--blue)}
+.part.self{grid-template-columns:auto minmax(0,1fr)}.part.self .selfta,.part.self .sa{grid-column:1/-1}.part.self .mark{display:none}
+.selfta{width:100%;font:16px/1.5 Assistant,sans-serif;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:80px}
+.sa{border-inline-start:4px solid var(--blue);background:var(--blueS);padding:8px 12px;border-radius:8px}
 .part.ok{border:2px solid var(--green);background:var(--greenS)}
 .part.no{border:2px solid var(--red);background:var(--redS)}
 .part .mark{font-weight:800;min-width:1.2em}
@@ -251,8 +254,8 @@ Q.push(
  {k:'c',q:'האוויר שבבלון הוא:',o:['חומר – יש לו מסה ונפח','לא חומר – אי אפשר לראות אותו'],a:0}],
  s:`<p>גוף = הדבר עצמו (כפית, צלחת, בלון). חומר = ממה הוא עשוי (פלסטיק, חרסינה, חמצן).</p><p>ד. חומר הוא דבר שיש לו <b>מסה</b> ו<b>נפח</b>. ה. אותו גוף (כיסא) מחומרים שונים – לפי השימוש.</p><p>ו. גם לאוויר יש מסה ונפח, לכן הוא חומר.</p>`},
 {t:'גוף וחומר – שאלה פתוחה',tag:'גוף וחומר',x:'לפניכם שלוש כוסות: גביע מתכת, ספל זכוכית וכוס פלסטיק.',p:[
- {k:'s',q:'במה נבדלות הכוסות? מה משותף לכולן?'},{k:'s',q:'האם תשתמשו בכל הכוסות לשתיית משקה חם? הסבירו.'},
- {k:'s',q:'כתבו שני גופים שאפשר לייצר מזכוכית, ושני חומרים שמהם אפשר לייצר כוס.'}],
+ {k:'s',q:'במה נבדלות הכוסות? מה משותף לכולן?',sa:'נבדלות בחומר שממנו הן עשויות (מתכת, זכוכית, פלסטיק) ובצורה. משותף: כולן גופים, וכולן משמשות לשתייה.'},{k:'s',q:'האם תשתמשו בכל הכוסות לשתיית משקה חם? הסבירו.',sa:'לא בכולן. כוס פלסטיק דקה עלולה להתרכך מהחום, וגביע מתכת מוליך חום ויהיה חם מדי לאחיזה. ספל זכוכית עבה עם ידית מתאים. בחירת החומר תלויה בשימוש.'},
+ {k:'s',q:'כתבו שני גופים שאפשר לייצר מזכוכית, ושני חומרים שמהם אפשר לייצר כוס.',sa:'מזכוכית: חלון, בקבוק, משקפיים, צלחת. חומרים לכוס: זכוכית, פלסטיק, מתכת, חרסינה, נייר.'}],
  s:`<p>א. נבדלות בחומר (ובצורה); משותף להן השימוש – לשתייה, והן כולן גופים.</p><p>ב. לא בכולן: כוס פלסטיק דקה עלולה להתרכך מחום, וגביע מתכת מוליך חום ויהיה חם מדי לאחיזה. ספל זכוכית עבה עם ידית מתאים. בחירת החומר תלויה בשימוש.</p><p>ג. מזכוכית: חלון, בקבוק, משקפיים. חומרים לכוס: זכוכית, פלסטיק, מתכת, חרסינה, נייר.</p>`},
 {t:'המודל החלקיקי',tag:'המודל החלקיקי',x:'',p:[
  {k:'c',q:'לפי המודל החלקיקי, מה יש ברווחים שבין החלקיקים?',o:['אוויר','מים','ריק – אין שום חומר','חלקיקים קטנים יותר'],a:2},
@@ -265,7 +268,7 @@ Q.push(
  {k:'c',q:'מוצק',o:['א','ב','ג'],a:0},{k:'c',q:'נוזל',o:['א','ב','ג'],a:2},{k:'c',q:'גז',o:['א','ב','ג'],a:1},
  {k:'c',q:'באיזה מצב צבירה כוחות המשיכה בין החלקיקים <b>חלשים</b> ביותר?',o:['מוצק','נוזל','גז'],a:1+1},
  {k:'c',q:'באיזה מצב צבירה לחומר צורה קבועה?',o:['מוצק','נוזל','גז'],a:0},
- {k:'s',q:'מה <b>משותף</b> למבנה החלקיקי בשלושת המצבים, ומה <b>שונה</b>?'}],
+ {k:'s',q:'מה <b>משותף</b> למבנה החלקיקי בשלושת המצבים, ומה <b>שונה</b>?',sa:'משותף: בכל המצבים החומר בנוי מחלקיקים, יש ביניהם רווחים ריקים, והם בתנועה מתמדת. שונה: גודל הרווחים (קטנים במוצק ובנוזל, גדולים בגז), סוג התנועה (רטט במקום / החלקה / תנועה חופשית מהירה) וחוזק כוחות המשיכה.'}],
  s:`<p>מוצק (א): חלקיקים מסודרים וצפופים, רוטטים במקום, כוחות משיכה חזקים מאוד – צורה ונפח קבועים.</p><p>נוזל (ג): צפופים אך לא מסודרים, מחליקים זה על זה – נפח קבוע, צורה לפי הכלי.</p><p>גז (ב): רחוקים זה מזה, נעים מהר בקו ישר, כוחות חלשים מאוד – ממלא את כל הכלי.</p><p>ו. <b>משותף</b>: בכולם יש חלקיקים, רווחים ריקים ותנועה מתמדת. <b>שונה</b>: גודל הרווחים, סוג התנועה וחוזק כוחות המשיכה.</p>`},
 {t:'תופעות של גז',tag:'המודל החלקיקי',x:'',p:[
  {k:'c',q:'מדוע אפשר לדחוס גז במזרק סגור?',o:['החלקיקים מתכווצים','יש רווחים גדולים בין החלקיקים והם מצטמצמים','חלק מהחלקיקים יוצאים'],a:1},
@@ -276,10 +279,10 @@ Q.push(
  {k:'c',q:'למה כמעט אי אפשר לדחוס מוצק?',o:['הרווחים בין החלקיקים קטנים מאוד','החלקיקים לא נעים','אין בו חלקיקים'],a:0}],
  s:`<p>א. דחיסה – הרווחים בין חלקיקי הגז גדולים, ובדחיסה החלקיקים מתקרבים (הם לא קטנים!).</p><p>ב–ג. פעפוע – החלקיקים נעים כל הזמן ומתפזרים מהמקום הצפוף לפחות צפוף, בלי עזרה חיצונית.</p><p>ד. כן – מכניסים עוד חלקיקים, והרווחים ביניהם קטנים (האוויר נדחס).</p><p>ה. בגז הכי מהיר, בנוזל איטי יותר, במוצק כמעט לא קיים. ו. במוצק הרווחים זעירים.</p>`},
 {t:'הסבירו לפי המודל החלקיקי',tag:'המודל החלקיקי',ch:1,x:'בתשובה הזכירו: חלקיקים · רווחים · תנועה (וכוחות משיכה).',p:[
- {k:'s',q:'מדוע נוזל מקבל את צורת הכלי, אבל הנפח שלו לא משתנה?'},
- {k:'s',q:'טיפת צבע מאכל במים מתפזרת לבד בכל הכוס. הסבירו.'},
- {k:'s',q:'מטבע מונח על מים ואינו שוקע (מתח פנים). הסבירו.'},
- {k:'s',q:'כדור מנופח שהושאר בשמש התנפח עוד. הסבירו.'}],
+ {k:'s',q:'מדוע נוזל מקבל את צורת הכלי, אבל הנפח שלו לא משתנה?',sa:'חלקיקי הנוזל צפופים והרווחים ביניהם קטנים – לכן הנפח קבוע. אבל הם לא מסודרים ומחליקים זה על זה – לכן הנוזל זורם ומקבל את צורת הכלי.'},
+ {k:'s',q:'טיפת צבע מאכל במים מתפזרת לבד בכל הכוס. הסבירו.',sa:'זה פעפוע: חלקיקי הצבע וחלקיקי המים נמצאים בתנועה מתמדת, ולכן מתערבבים ומתפזרים בלי עזרה חיצונית.'},
+ {k:'s',q:'מטבע מונח על מים ואינו שוקע (מתח פנים). הסבירו.',sa:'בין חלקיקי המים פועלים כוחות משיכה. בפני הנוזל הכוחות האלה יוצרים מעין קרום אלסטי שמחזיק את המטבע.'},
+ {k:'s',q:'כדור מנופח שהושאר בשמש התנפח עוד. הסבירו.',sa:'החום מגביר את מהירות התנועה של חלקיקי האוויר, הם מתרחקים זה מזה והרווחים גדלים – הגז מתפשט. החלקיקים עצמם לא גדלו ולא נוספו.'}],
  s:`<p>א. חלקיקי הנוזל צפופים (רווחים קטנים) ולכן הנפח קבוע, אבל הם לא מסודרים ומחליקים זה על זה – לכן הנוזל זורם ומקבל את צורת הכלי.</p><p>ב. פעפוע: חלקיקי הצבע וחלקיקי המים בתנועה מתמדת ומתערבבים בלי עזרה.</p><p>ג. בין חלקיקי המים בפני הנוזל פועלים כוחות משיכה חזקים, שיוצרים מעין קרום אלסטי.</p><p>ד. החום מגביר את מהירות חלקיקי האוויר, הם מתרחקים והרווחים גדלים – הגז מתפשט (החלקיקים עצמם לא גדלו).</p>`},
 {t:'מסה ומשקל',tag:'מסה ומשקל',x:'',p:[
  {k:'c',q:'מסה היא:',o:['כמות החומר בגוף','כוח הכבידה שפועל על הגוף','המקום שהגוף תופס'],a:0},
@@ -342,7 +345,7 @@ Q.push(
  {k:'c',q:'מה אפשר להסיק?',o:['מסתם זהה','צפיפותם זהה','צפיפותם שונה'],a:2},
  {k:'c',q:'לגוף השמאלי:',o:['צפיפות גדולה יותר','צפיפות קטנה יותר'],a:0},
  {k:'c',q:'בקבוק מלא שמן ובקבוק זהה מלא כוהל על מאזניים. מה נכון?',o:['מאוזנות – אותו נפח','לא מאוזנות – לשמן ולכוהל צפיפות שונה'],a:1},
- {k:'s',q:'תנו דוגמה לשני חומרים שמתאימים לתיאור המאזניים.'}],
+ {k:'s',q:'תנו דוגמה לשני חומרים שמתאימים לתיאור המאזניים.',sa:'כל זוג שבו לחומר בכף השמאלית צפיפות גדולה יותר, למשל ברזל (7.8) משמאל ועץ (כ־0.7) מימין, או זהב וזכוכית.'}],
  s:`<p>א–ב. אותו נפח, מסה שונה ← צפיפות שונה. הכבד (שמאל) צפוף יותר.</p><p>ג. אותו נפח, צפיפות שונה ← מסה שונה; השמן (0.92) כבד מהכוהל (0.79).</p><p>ד. למשל: ברזל משמאל ועץ מימין (או זהב וזכוכית).</p>`},
 {t:'צפיפות גזים',tag:'צפיפות וציפה',x:'צפיפויות (גרם/סמ"ק): אוויר 0.0012, הליום 0.00016, מימן 0.000082, חמצן 0.0013, פחמן דו־חמצני 0.0018.',p:[
  {k:'c',q:'בלון מלא הליום שעוזבים אותו:',o:['עולה','יורד'],a:0},{k:'c',q:'בלון מלא פחמן דו־חמצני שעוזבים אותו:',o:['עולה','יורד'],a:1},
@@ -377,7 +380,7 @@ Q.push(
  {k:'c',q:'לכלי עם נר דולק הזרימו גז מבלון, והלהבה גדלה. מה היה בבלון?',o:['חמצן','פחמן דו־חמצני','חנקן'],a:0},
  {k:'c',q:'שלוש צנצנות עם נרות: א׳ קטנה וסגורה, ב׳ גדולה וסגורה, ג׳ פתוחה. איפה הנר יכבה ראשון?',o:['א׳','ב׳','ג׳'],a:0},
  {k:'c',q:'ב"מערת הכלבים" יש פחמן דו־חמצני עד גובה 30 ס"מ. למה כלבים לא שורדים בה ואנשים כן?',o:['הגז כבד ומצטבר למטה, בגובה האף של הכלב','כלבים רגישים לריח','הגז רעיל רק לכלבים'],a:0},
- {k:'s',q:'למה פחמן דו־חמצני מתאים למטף כיבוי? ציינו שתי תכונות.'}],
+ {k:'s',q:'למה פחמן דו־חמצני מתאים למטף כיבוי? ציינו שתי תכונות.',sa:'1. מכבה בעירה (לא מאפשר בעירה). 2. כבד מהאוויר – שוקע ומכסה את האש, ומונע מהחמצן להגיע אליה.'}],
  s:`<p>א. כבד מהאוויר ← ממלא את הכוס מלמטה ← הנר הנמוך נשאר בלי חמצן ראשון. ב. חמצן מגביר בעירה.</p><p>ג. בצנצנת הקטנה הסגורה יש הכי מעט חמצן; ב׳ שנייה; ג׳ ממשיכה לקבל אוויר.</p><p>ה. מכבה בעירה + כבד מהאוויר (מכסה את האש ומונע הגעת חמצן).</p>`},
 {t:'אפקט החממה ושינוי אקלים',tag:'הגזים שבאוויר',x:'',p:[
  {k:'c',q:'מהו אפקט החממה הטבעי?',o:['גזי חממה באטמוספרה כולאים חלק מהחום שכדור הארץ פולט','חור בשכבת האוזון','זיהום מים'],a:0},
@@ -388,8 +391,8 @@ Q.push(
  {k:'c',q:'איזו פעולה <b>מפחיתה</b> פליטת גזי חממה?',o:['שימוש באנרגיית שמש ורוח','שריפת פחם לחשמל','כריתת יערות'],a:0}],
  s:`<p>א–ב. בלי אפקט החממה – כ־18°C−. ג. פחמן דו־חמצני (שריפת דלקים, תחבורה, תעשייה) ומתאן (גידול בקר, פסולת).</p><p>ה. כ־1.1°C. השפעות: הפשרת קרחונים, עליית מפלס הים, גלי חום, שריפות, שיטפונות ובצורות.</p><p>ו. אנרגיה מתחדשת, תחבורה חלופית, בתים חסכוניים, נטיעת עצים.</p>`},
 {t:'שאלה פתוחה: זיהוי גזים',tag:'הגזים שבאוויר',ch:1,x:'לפניכם 3 בקבוקים: באחד חמצן, בשני פחמן דו־חמצני, בשלישי מימן.',p:[
- {k:'s',q:'תארו ניסוי שבעזרתו תזהו את הגז בכל בקבוק, ואיך תסיקו מהתוצאות.'},
- {k:'s',q:'מיהו היוצא דופן: חמצן, פחמן דו־חמצני, אוויר, מימן? נמקו.'}],
+ {k:'s',q:'תארו ניסוי שבעזרתו תזהו את הגז בכל בקבוק, ואיך תסיקו מהתוצאות.',sa:'מקרבים קיסם עומם או דולק לפתח כל בקבוק: קיסם עומם שמתלקח – חמצן; פיצוץ קטן – מימן; קיסם דולק שכבה – פחמן דו־חמצני (אפשר לאשר עם תמיסת פנול ורודה שהופכת שקופה).'},
+ {k:'s',q:'מיהו היוצא דופן: חמצן, פחמן דו־חמצני, אוויר, מימן? נמקו.',sa:'אוויר – הוא תערובת של כמה גזים, ואילו השאר הם חומרים טהורים. (מקובל גם: פחמן דו־חמצני – היחיד שמכבה בעירה וכבד מהאוויר.)'}],
  s:`<p>א. מקרבים קיסם עומם / דולק לכל בקבוק: אם העומם <b>מתלקח</b> – חמצן; אם נשמע <b>פיצוץ קטן</b> – מימן; אם הקיסם הדולק <b>כבה</b> – פחמן דו־חמצני (אפשר לאשר עם תמיסת פנול ורודה שתהפוך שקופה).</p><p>ב. <b>אוויר</b> – הוא תערובת של גזים, והאחרים הם גזים טהורים (חומר אחד). (תשובה נוספת מקובלת: פחמן דו־חמצני – היחיד שכבד מהאוויר.)</p>`}
 );
 Q.forEach((q,i)=>q.id=i);
@@ -413,19 +416,19 @@ function render(ids){$('#qs').innerHTML=ids.map((i,n)=>{const q=Q[i];return `<ar
   if(p.k==='n')a=`<div class="ans"><input type="text" data-id="${id}" aria-label="תשובה לסעיף ${heb[j]}"></div>`;
   else if(p.k==='p'||p.k==='f')a=`<div class="ans" dir="ltr">${p.l.map((l,z)=>`<label>${l}<input type="text" data-id="${id}" data-z="${z}" style="width:5em;margin-inline-start:4px"></label>`).join('')}</div>`;
   else if(p.k==='c')a=`<div class="mc" data-id="${id}">${p.o.map((o,z)=>`<button type="button" data-z="${z}">${o}</button>`).join('')}</div>`;
-  else a=`<div class="ans self">בדקו מול הפתרון</div>`;
-  return `<li class="part" data-id="${id}"><span class="lb">${heb[j]}.${p.ch?'<span class="star">★</span>':''}</span><span class="pr">${p.q}</span>${a}<span class="mark"></span></li>`}).join('')}</ol>
- <details class="scratch"><summary>✎ מקום לחישובים</summary><div class="pad"><canvas aria-label="דף טיוטה לכתיבה ביד"></canvas>
+  else a=`<textarea class="selfta" data-id="${id}" rows="3" placeholder="כתבו את התשובה שלכם כאן"></textarea><div class="sa" hidden><b>תשובה לדוגמה:</b> ${p.sa||''}</div>`;
+  return `<li class="part${p.k==='s'?' self':''}" data-id="${id}"><span class="lb">${heb[j]}.${p.ch?'<span class="star">★</span>':''}</span><span class="pr">${p.q}</span>${a}<span class="mark"></span></li>`}).join('')}</ol>
+ ${q.p.every(p=>p.k==='s')?'':`<details class="scratch"><summary>✎ מקום לחישובים</summary><div class="pad"><canvas aria-label="דף טיוטה לכתיבה ביד"></canvas>
   <div class="padbar"><button type="button" class="on" data-m="pen">עט</button><button type="button" data-m="er">מחק</button><button type="button" data-m="clr">ניקוי הדף</button></div>
   <div class="mk"><button type="button" class="mkT" aria-expanded="false">מקלדת מתמטית</button>
    <div class="mkBox" hidden><textarea class="mtx" data-math="${i}" inputmode="none" autocomplete="off" spellcheck="false" rows="4" placeholder="כתבו חישוב בעזרת המקשים"></textarea>
    <div class="keys">${KEYS.map(k=>`<button type="button" data-k="${k[0]}"${k[1]?` class="${k[1]}"`:''}>${k[2]||k[0]}</button>`).join('')}</div></div></div>
-  <textarea data-note="${i}" placeholder="אפשר גם להקליד כאן חישובים והסברים"></textarea></div></details>
+  <textarea data-note="${i}" placeholder="אפשר גם להקליד כאן חישובים והסברים"></textarea></div></details>`}
  <div class="qbar"><button class="btn" data-check="${i}">בדיקה</button><button class="btn2" data-sol="${i}">הצגת פתרון</button></div>
  <div class="sol" hidden>${q.s}</div></article>`}).join('');
 
 
-document.querySelectorAll('#qs input[data-id]').forEach(el=>{const k=el.dataset.id+(el.dataset.z?':'+el.dataset.z:'');if(st[k]!=null)el.value=st[k]});
+document.querySelectorAll('#qs input[data-id],#qs textarea.selfta').forEach(el=>{const k=el.dataset.id+(el.dataset.z?':'+el.dataset.z:'');if(st[k]!=null)el.value=st[k]});
 document.querySelectorAll('#qs .mc').forEach(g=>{const k=g.dataset.id;if(st[k]!=null)g.querySelector(`[data-z="${st[k]}"]`)?.classList.add('sel')});
 document.querySelectorAll('#qs textarea[data-note]').forEach(t=>{const k='note'+t.dataset.note;if(st[k])t.value=st[k]});
 document.querySelectorAll('#qs textarea[data-math]').forEach(t=>{const k='math'+t.dataset.math;if(st[k])t.value=st[k]});
@@ -444,7 +447,7 @@ document.querySelectorAll('details.scratch').forEach(d=>{const cv=d.querySelecto
 }
 
 function checkQ(i){const q=Q[i];let ok=0,tot=0;q.p.forEach((p,j)=>{const id=`${i}-${j}`,li=document.querySelector(`.part[data-id="${id}"]`),mk=li.querySelector('.mark');li.classList.remove('ok','no');mk.textContent='';
- if(p.k==='s')return;tot++;let good=false;
+ if(p.k==='s'){const sa=li.querySelector('.sa');if(sa)sa.hidden=false;return}tot++;let good=false;
  if(p.k==='n'){const raw=li.querySelector('input').value;good=p.a==='none'?/אין/.test(raw):eq(num(raw),p.a,p.t)}
  else if(p.k==='f'){const v=[...li.querySelectorAll('input')].map(x=>num(x.value));good=v.every(x=>!isNaN(x))&&p.fn(v)}
  else if(p.k==='p'){const v=[...li.querySelectorAll('input')].map(x=>num(x.value));good=v.every((x,z)=>eq(x,p.a[z]))}
@@ -469,7 +472,7 @@ function show(ids){curEx=ids;st.cur=ids;save();render(ids);$('#score').textConte
 $('#newExam').addEventListener('click',()=>{for(const i of curEx)Object.keys(st).forEach(k=>{if(k.startsWith(i+'-')||k==='note'+i)delete st[k]});show(build())});
 $('#nSel').addEventListener('change',()=>show(build()));$('#tSel').addEventListener('change',()=>show(build()));
 /* answers: delegated */
-$('#qs').addEventListener('input',e=>{const el=e.target;if(el.matches('input[data-id]')){st[el.dataset.id+(el.dataset.z?':'+el.dataset.z:'')]=el.value;save()}
+$('#qs').addEventListener('input',e=>{const el=e.target;if(el.matches('input[data-id],textarea.selfta')){st[el.dataset.id+(el.dataset.z?':'+el.dataset.z:'')]=el.value;save()}
  else if(el.matches('textarea[data-note]')){st['note'+el.dataset.note]=el.value;save()}
  else if(el.matches('textarea[data-math]')){st['math'+el.dataset.math]=el.value;save()}});
 $('#qs').addEventListener('click',e=>{const t=e.target.closest('.mkT');if(t){const box=t.nextElementSibling,o=box.hidden;box.hidden=!o;t.setAttribute('aria-expanded',o);t.classList.toggle('on',o);if(o)box.querySelector('textarea').focus({preventScroll:true});return}
@@ -487,7 +490,7 @@ $('#checkAll').addEventListener('click',()=>{let ok=0,tot=0;const weak={};curEx.
  const w=Object.keys(weak);$('#report').textContent=w.length?`כדאי לחזור על: ${w.join(' · ')}. לחצו "הצגת פתרון" ליד השאלות המסומנות באדום.`:'כל הכבוד! כל הסעיפים נכונים.'});
 $('#reset').addEventListener('click',()=>{document.querySelectorAll('#qs .mtx').forEach(x=>x.value='');const c=st.cur;st={cur:c};save();document.querySelectorAll('#qs input').forEach(x=>x.value='');document.querySelectorAll('#qs textarea').forEach(x=>x.value='');
  document.querySelectorAll('#qs .sel').forEach(x=>x.classList.remove('sel'));document.querySelectorAll('#qs .part').forEach(x=>{x.classList.remove('ok','no');x.querySelector('.mark').textContent=''});
- document.querySelectorAll('#qs .sol').forEach(x=>x.hidden=true);document.querySelectorAll('[data-sol]').forEach(x=>x.textContent='הצגת פתרון');$('#score').textContent='–';$('#report').textContent=''});
+ document.querySelectorAll('#qs .sol,#qs .sa').forEach(x=>x.hidden=true);document.querySelectorAll('[data-sol]').forEach(x=>x.textContent='הצגת פתרון');$('#score').textContent='–';$('#report').textContent=''});
 
 /* first exam */
 {const ok=Array.isArray(st.cur)&&st.cur.length&&st.cur.every(i=>Q[i]);show(ok?st.cur:build())}

@@ -77,6 +77,9 @@ input:focus,textarea:focus,button:focus-visible,select:focus-visible{outline:3px
 .mc button,.seg button,.qn,.dq,input[type=text]{direction:ltr;unicode-bidi:isolate}
 .mc button{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);font-weight:600}
 .mc button.sel{border-color:var(--blue);background:var(--blueS);color:var(--blue)}
+.part.self{grid-template-columns:auto minmax(0,1fr)}.part.self .selfta,.part.self .sa{grid-column:1/-1}.part.self .mark{display:none}
+.selfta{width:100%;font:16px/1.5 Assistant,sans-serif;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:80px}
+.sa{border-inline-start:4px solid var(--blue);background:var(--blueS);padding:8px 12px;border-radius:8px}
 .part.ok{border:2px solid var(--green);background:var(--greenS)}
 .part.no{border:2px solid var(--red);background:var(--redS)}
 .part .mark{font-weight:800;min-width:1.2em}
@@ -292,7 +295,7 @@ const Q=[
  {k:'c',q:M('(−5)·(−7)·0·(−9)'),o:['חיובית','שלילית','אפס'],a:2}],
  s:`<p>א. שלושה גורמים שליליים – מספר אי־זוגי ← שלילית.</p><p>ב. עשרה גורמים שליליים – זוגי ← חיובית.</p><p>ג. יש גורם 0 ← המכפלה 0.</p>`},
 {t:'מצאו את הטעות',tag:'סדר פעולות',x:`רון פתר את התרגיל ${M('20 − 12:(−3)·2')} כך: ${M('20 − 12:(−6) = 20 + 2 = 22')}`,p:[
- {k:'n',q:'מהי התוצאה הנכונה?',a:28},{k:'s',q:'מה הייתה הטעות של רון? כתבו במקום לחישובים.'}],
+ {k:'n',q:'מהי התוצאה הנכונה?',a:28},{k:'s',q:'מה הייתה הטעות של רון?',sa:'רון כפל קודם (−3)·2, אבל כפל וחילוק מבצעים לפי הסדר משמאל לימין: קודם 12:(−3)=−4, ואז (−4)·2=−8.'}],
  s:`<p>כפל וחילוק מבצעים <b>משמאל לימין</b>. רון כפל קודם ${M('(−3)·2')} – וזו הטעות.</p><p>נכון: ${M('12:(−3)=−4')}, ${M('(−4)·2=−8')}, ולכן ${M('20 − (−8) = 28')}</p>`},
 {t:'המספר החסר',tag:'מספרים מכוונים',x:'מצאו את המספר שבמשבצת:',p:[
  {k:'n',q:M('☐·(−6) = 42'),a:-7},{k:'n',q:M('(−72):☐ = 9'),a:-8},{k:'n',q:M('☐:(−4) = −5'),a:20},{k:'n',q:M('(−3)·☐·2 = 0'),a:0}],
@@ -518,7 +521,7 @@ Q.push(
  {k:'p',q:'מה תמונת B בשיקוף בציר y?',l:['x','y'],a:[-4,2]},{k:'p',q:'מה תמונת C בחצי סיבוב סביב ראשית הצירים?',l:['x','y'],a:[-1,-5]},{k:'n',q:'מה שטח המשולש?',a:4.5}],
  s:`<p>ההזזה: 3 שמאלה ו־3 למטה.</p><p>א. ${M('B(1,−1)')} · ב. ${M('C(−2,2)')} · ג. שיקוף בציר y מחליף סימן ל־x: ${M('(−4,2)')}</p><p>ד. ${M('(−1,−5)')} · ה. ${M('3·3:2 = 4.5')}</p>`},
 {t:'מצאו את הטעות (ב)',tag:'חזקות',x:`דנה פתרה: ${M('−3² + (−2)³ = 9 + 8 = 17')}`,p:[
- {k:'n',q:'מהי התוצאה הנכונה?',a:-17},{k:'s',q:'מה היו הטעויות של דנה? כתבו במקום לחישובים.'}],
+ {k:'n',q:'מהי התוצאה הנכונה?',a:-17},{k:'s',q:'מה היו הטעויות של דנה?',sa:'−3² הוא −9 (החזקה רק על ה־3, בלי הסוגריים), ו־(−2)³ הוא −8 (מעריך אי־זוגי נותן תוצאה שלילית).'}],
  s:`<p>${M('−3² = −9')} (החזקה רק על 3), ו־${M('(−2)³ = −8')} (מעריך אי־זוגי).</p><p>${M('−9 + (−8) = −17')}</p>`},
 {t:'מלבן בלי שרטוט מדויק (ב)',tag:'מערכת צירים',ch:1,x:`צלעות המלבן ABCD מקבילות לצירים. ${M('A(2,−1)')}. הקודקוד B נמצא <b>משמאל</b> ל־A במרחק 5. שטח המלבן 15, ו־C נמצא <b>מתחת</b> ל־B.`,p:[
  {k:'p',q:'מהם שיעורי B?',l:['x','y'],a:[-3,-1]},{k:'p',q:'מהם שיעורי C?',l:['x','y'],a:[-3,-4]},{k:'p',q:'מהם שיעורי D?',l:['x','y'],a:[2,-4]},{k:'n',q:'מה היקף המלבן?',a:16}],
@@ -543,19 +546,19 @@ function render(ids){$('#qs').innerHTML=ids.map((i,n)=>{const q=Q[i];return `<ar
   if(p.k==='n')a=`<div class="ans"><input type="text" data-id="${id}" aria-label="תשובה לסעיף ${heb[j]}"></div>`;
   else if(p.k==='p'||p.k==='f')a=`<div class="ans" dir="ltr">${p.l.map((l,z)=>`<label>${l}<input type="text" data-id="${id}" data-z="${z}" style="width:5em;margin-inline-start:4px"></label>`).join('')}</div>`;
   else if(p.k==='c')a=`<div class="mc" data-id="${id}">${p.o.map((o,z)=>`<button type="button" data-z="${z}">${o}</button>`).join('')}</div>`;
-  else a=`<div class="ans self">בדקו מול הפתרון</div>`;
-  return `<li class="part" data-id="${id}"><span class="lb">${heb[j]}.${p.ch?'<span class="star">★</span>':''}</span><span class="pr">${p.q}</span>${a}<span class="mark"></span></li>`}).join('')}</ol>
- <details class="scratch"><summary>✎ מקום לחישובים</summary><div class="pad"><canvas aria-label="דף טיוטה לכתיבה ביד"></canvas>
+  else a=`<textarea class="selfta" data-id="${id}" rows="3" placeholder="כתבו את התשובה שלכם כאן"></textarea><div class="sa" hidden><b>תשובה לדוגמה:</b> ${p.sa||''}</div>`;
+  return `<li class="part${p.k==='s'?' self':''}" data-id="${id}"><span class="lb">${heb[j]}.${p.ch?'<span class="star">★</span>':''}</span><span class="pr">${p.q}</span>${a}<span class="mark"></span></li>`}).join('')}</ol>
+ ${q.p.every(p=>p.k==='s')?'':`<details class="scratch"><summary>✎ מקום לחישובים</summary><div class="pad"><canvas aria-label="דף טיוטה לכתיבה ביד"></canvas>
   <div class="padbar"><button type="button" class="on" data-m="pen">עט</button><button type="button" data-m="er">מחק</button><button type="button" data-m="clr">ניקוי הדף</button></div>
   <div class="mk"><button type="button" class="mkT" aria-expanded="false">מקלדת מתמטית</button>
    <div class="mkBox" hidden><textarea class="mtx" data-math="${i}" inputmode="none" autocomplete="off" spellcheck="false" rows="4" placeholder="כתבו חישוב בעזרת המקשים"></textarea>
    <div class="keys">${KEYS.map(k=>`<button type="button" data-k="${k[0]}"${k[1]?` class="${k[1]}"`:''}>${k[2]||k[0]}</button>`).join('')}</div></div></div>
-  <textarea data-note="${i}" placeholder="אפשר גם להקליד כאן חישובים והסברים"></textarea></div></details>
+  <textarea data-note="${i}" placeholder="אפשר גם להקליד כאן חישובים והסברים"></textarea></div></details>`}
  <div class="qbar"><button class="btn" data-check="${i}">בדיקה</button><button class="btn2" data-sol="${i}">הצגת פתרון</button></div>
  <div class="sol" hidden>${q.s}</div></article>`}).join('');
 
 
-document.querySelectorAll('#qs input[data-id]').forEach(el=>{const k=el.dataset.id+(el.dataset.z?':'+el.dataset.z:'');if(st[k]!=null)el.value=st[k]});
+document.querySelectorAll('#qs input[data-id],#qs textarea.selfta').forEach(el=>{const k=el.dataset.id+(el.dataset.z?':'+el.dataset.z:'');if(st[k]!=null)el.value=st[k]});
 document.querySelectorAll('#qs .mc').forEach(g=>{const k=g.dataset.id;if(st[k]!=null)g.querySelector(`[data-z="${st[k]}"]`)?.classList.add('sel')});
 document.querySelectorAll('#qs textarea[data-note]').forEach(t=>{const k='note'+t.dataset.note;if(st[k])t.value=st[k]});
 document.querySelectorAll('#qs textarea[data-math]').forEach(t=>{const k='math'+t.dataset.math;if(st[k])t.value=st[k]});
@@ -574,7 +577,7 @@ document.querySelectorAll('details.scratch').forEach(d=>{const cv=d.querySelecto
 }
 
 function checkQ(i){const q=Q[i];let ok=0,tot=0;q.p.forEach((p,j)=>{const id=`${i}-${j}`,li=document.querySelector(`.part[data-id="${id}"]`),mk=li.querySelector('.mark');li.classList.remove('ok','no');mk.textContent='';
- if(p.k==='s')return;tot++;let good=false;
+ if(p.k==='s'){const sa=li.querySelector('.sa');if(sa)sa.hidden=false;return}tot++;let good=false;
  if(p.k==='n'){const raw=li.querySelector('input').value;good=p.a==='none'?/אין/.test(raw):eq(num(raw),p.a)}
  else if(p.k==='f'){const v=[...li.querySelectorAll('input')].map(x=>num(x.value));good=v.every(x=>!isNaN(x))&&p.fn(v)}
  else if(p.k==='p'){const v=[...li.querySelectorAll('input')].map(x=>num(x.value));good=v.every((x,z)=>eq(x,p.a[z]))}
@@ -599,7 +602,7 @@ function show(ids){curEx=ids;st.cur=ids;save();render(ids);$('#score').textConte
 $('#newExam').addEventListener('click',()=>{for(const i of curEx)Object.keys(st).forEach(k=>{if(k.startsWith(i+'-')||k==='note'+i)delete st[k]});show(build())});
 $('#nSel').addEventListener('change',()=>show(build()));$('#tSel').addEventListener('change',()=>show(build()));
 /* answers: delegated */
-$('#qs').addEventListener('input',e=>{const el=e.target;if(el.matches('input[data-id]')){st[el.dataset.id+(el.dataset.z?':'+el.dataset.z:'')]=el.value;save()}
+$('#qs').addEventListener('input',e=>{const el=e.target;if(el.matches('input[data-id],textarea.selfta')){st[el.dataset.id+(el.dataset.z?':'+el.dataset.z:'')]=el.value;save()}
  else if(el.matches('textarea[data-note]')){st['note'+el.dataset.note]=el.value;save()}
  else if(el.matches('textarea[data-math]')){st['math'+el.dataset.math]=el.value;save()}});
 $('#qs').addEventListener('click',e=>{const t=e.target.closest('.mkT');if(t){const box=t.nextElementSibling,o=box.hidden;box.hidden=!o;t.setAttribute('aria-expanded',o);t.classList.toggle('on',o);if(o)box.querySelector('textarea').focus({preventScroll:true});return}
@@ -617,7 +620,7 @@ $('#checkAll').addEventListener('click',()=>{let ok=0,tot=0;const weak={};curEx.
  const w=Object.keys(weak);$('#report').textContent=w.length?`כדאי לחזור על: ${w.join(' · ')}. לחצו "הצגת פתרון" ליד השאלות המסומנות באדום.`:'כל הכבוד! כל הסעיפים נכונים.'});
 $('#reset').addEventListener('click',()=>{document.querySelectorAll('#qs .mtx').forEach(x=>x.value='');const c=st.cur;st={cur:c};save();document.querySelectorAll('#qs input').forEach(x=>x.value='');document.querySelectorAll('#qs textarea').forEach(x=>x.value='');
  document.querySelectorAll('#qs .sel').forEach(x=>x.classList.remove('sel'));document.querySelectorAll('#qs .part').forEach(x=>{x.classList.remove('ok','no');x.querySelector('.mark').textContent=''});
- document.querySelectorAll('#qs .sol').forEach(x=>x.hidden=true);document.querySelectorAll('[data-sol]').forEach(x=>x.textContent='הצגת פתרון');$('#score').textContent='–';$('#report').textContent=''});
+ document.querySelectorAll('#qs .sol,#qs .sa').forEach(x=>x.hidden=true);document.querySelectorAll('[data-sol]').forEach(x=>x.textContent='הצגת פתרון');$('#score').textContent='–';$('#report').textContent=''});
 
 /* first exam */
 {const ok=Array.isArray(st.cur)&&st.cur.length&&st.cur.every(i=>Q[i]);show(ok?st.cur:build())}
